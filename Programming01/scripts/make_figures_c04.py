@@ -7,7 +7,7 @@ one plot type per question (line, scatter, histogram, bar, box, image), colour m
 and what makes a figure readable. Every figure is synthetic and seeded, so
 `make figures` reproduces the same output anywhere.
 
-Usage: make_figures_c04.py [outdir]   (default: Programming01/Session04/img)
+Usage: make_figures_c04.py [outdir]   (default: ../Session04/img from this script)
 """
 
 from __future__ import annotations
@@ -35,6 +35,8 @@ from slidefig import (
     plt,
     save,
 )
+
+HERE = Path(__file__).resolve().parent
 
 
 def _vitals(seed: int = 3):
@@ -939,7 +941,7 @@ FIGURES = (
 
 
 def main() -> None:
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "Programming01/Session04/img")
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "Session04/img"
     out.mkdir(parents=True, exist_ok=True)
     for fn in FIGURES:
         fn(out)

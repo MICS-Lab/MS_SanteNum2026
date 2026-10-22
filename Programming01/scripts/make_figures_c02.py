@@ -5,7 +5,7 @@ Session02 is the control flow and object part of the language: conditions, loops
 functions and classes. Same contract as the other decks: every figure is synthetic,
 seeded and self-contained, so `make figures` reproduces the same output anywhere.
 
-Usage: make_figures_c02.py [outdir]   (default: Programming01/Session02/img)
+Usage: make_figures_c02.py [outdir]   (default: ../Session02/img from this script)
 """
 
 from __future__ import annotations
@@ -33,6 +33,8 @@ from slidefig import (
     plt,
     save,
 )
+
+HERE = Path(__file__).resolve().parent
 
 
 # ===================================================== 1. the elif ladder
@@ -753,7 +755,7 @@ FIGURES = (
 
 
 def main() -> None:
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "Programming01/Session02/img")
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "Session02/img"
     out.mkdir(parents=True, exist_ok=True)
     for fn in FIGURES:
         fn(out)

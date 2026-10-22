@@ -1,5 +1,8 @@
 # Building
 
+Run `make` from this folder (`Programming01/`): the scripts, the translations and the
+Makefile all live here.
+
 ```bash
 make figures            # regenerate the slide illustrations (matplotlib)
 make data               # regenerate the synthetic ward export, shared by the sessions

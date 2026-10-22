@@ -6,7 +6,7 @@ Everything is fake and seeded: no patient data ever enters this repository, and
 the notebook's exercises meaningful: several sub-directories, a filename with a
 space in it, one deliberately empty file, and a log with a few error lines.
 
-Usage: make_data_c01.py [outdir]      (default: Programming01/data)
+Usage: make_data_c01.py [outdir]      (default: ../data from this script)
 """
 
 from __future__ import annotations
@@ -18,6 +18,8 @@ from random import Random
 WARDS = ["ICU", "ICU", "CARDIO", "CARDIO", "GERIA", "PEDIA", "ONCO"]
 OUTCOMES = ["discharged", "discharged", "discharged", "transferred", "deceased"]
 SEXES = ["F", "M"]
+
+HERE = Path(__file__).resolve().parent
 
 
 def patients(rng: Random, n: int = 240) -> list[str]:
@@ -103,7 +105,7 @@ def build(out: Path) -> None:
 
 
 def main() -> None:
-    build(Path(sys.argv[1] if len(sys.argv) > 1 else "Programming01/data"))
+    build(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "data")
 
 
 if __name__ == "__main__":

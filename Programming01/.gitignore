@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.tmp
+.ipynb_checkpoints/
+.ruff_cache/
+results/
+Session*/clean.py
+Session*/rows.py
+Session*/requirements.txt

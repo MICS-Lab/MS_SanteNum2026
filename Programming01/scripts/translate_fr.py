@@ -44,8 +44,8 @@ from hashlib import sha1
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTEBOOKS = "Programming01/Session*/*.ipynb"
-DECKS = "Programming01/Session*/slides.md"
+NOTEBOOKS = "Session*/*.ipynb"
+DECKS = "Session*/slides.md"
 MEMORY = ROOT / "translations" / "fr.json"
 GLOSSARY = ROOT / "translations" / "glossary.fr.json"
 FIXUPS = ROOT / "translations" / "fixups.fr.json"

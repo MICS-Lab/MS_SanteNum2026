@@ -1,12 +1,4 @@
+# only what lives at the root: each course folder has its own .gitignore
 TOOLS.md
-
-__pycache__/
-*.pyc
-*.tmp
-.ipynb_checkpoints/
-.ruff_cache/
 .venv/
-results/
-Programming01/Session*/clean.py
-Programming01/Session*/rows.py
-Programming01/Session*/requirements.txt
+.ruff_cache/

@@ -3,7 +3,7 @@
 Course materials for the *Digital Health* specialised master, 2026.
 
 Everything comes in two languages. The English file is the original, the `-fr` one is
-its French twin, rebuilt from `translations/fr.json` (see [BUILDME.md](BUILDME.md)).
+its French twin, rebuilt from `Programming01/translations/fr.json` (see [BUILDME.md](Programming01/BUILDME.md)).
 The French is a machine first pass, corrected by hand in that file, so report a clumsy
 sentence as a bug rather than editing a `-fr` file, which the next build overwrites.
 
@@ -50,9 +50,10 @@ sentence as a bug rather than editing a `-fr` file, which the next build overwri
 
 The synthetic ward export the notebooks work on lives in `Programming01/data/`,
 one level up from the sessions, because every session shares it. It is not in the
-repository: the first cell of each notebook rebuilds it (`scripts/make_data_c01.py`),
+repository: the first cell of each notebook rebuilds it (`Programming01/scripts/make_data_c01.py`),
 and it is seeded, so everybody gets the same 240 patients.
 
 ### Building
 
-Slides, figures and the French notebooks are generated: see [BUILDME.md](BUILDME.md).
+Each course folder is self-contained, with its own `Makefile`.
+In `Programming01/`, slides, figures and the French notebooks are generated: see [BUILDME.md](Programming01/BUILDME.md).

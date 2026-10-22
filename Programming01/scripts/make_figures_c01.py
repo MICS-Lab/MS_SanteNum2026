@@ -6,7 +6,7 @@ strings, None), the four containers (list, tuple, dict, set), how they nest into
 a patient record, and the numpy array that replaces lists for numbers. Every figure is synthetic and self contained, so `make figures`
 reproduces the same output anywhere.
 
-Usage: make_figures_c01.py [outdir]   (default: Programming01/Session01/img)
+Usage: make_figures_c01.py [outdir]   (default: ../Session01/img from this script)
 """
 
 from __future__ import annotations
@@ -33,6 +33,8 @@ from slidefig import (
     plt,
     save,
 )
+
+HERE = Path(__file__).resolve().parent
 
 
 def _cell(ax, x, y, w, h, text, ec=BLUE, fc="white", fs=11, tc=INK):
@@ -1527,7 +1529,7 @@ FIGURES = (
 
 
 def main() -> None:
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "Programming01/Session01/img")
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "Session01/img"
     out.mkdir(parents=True, exist_ok=True)
     for fn in FIGURES:
         fn(out)

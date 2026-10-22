@@ -3,9 +3,9 @@
 
 Same contract as the NYU Paris decks: every figure is synthetic, seeded and
 self-contained, so `make figures` reproduces the same output anywhere without
-touching `data/`. Figures land in `Programming01/Session03/img/`.
+touching `data/`. Figures land in `Session03/img/`.
 
-Usage: make_figures_c03.py [outdir]   (default: Programming01/Session03/img)
+Usage: make_figures_c03.py [outdir]   (default: ../Session03/img from this script)
 """
 
 from __future__ import annotations
@@ -34,6 +34,8 @@ from slidefig import (
     save,
     terminal,
 )
+
+HERE = Path(__file__).resolve().parent
 
 
 # ============================================================ 1. why the shell
@@ -896,7 +898,7 @@ FIGURES = (
 
 
 def main() -> None:
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "Programming01/Session03/img")
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "Session03/img"
     out.mkdir(parents=True, exist_ok=True)
     for fn in FIGURES:
         fn(out)
