@@ -11,13 +11,14 @@ FIGURES := $(foreach f,generation family correlation,img/$(f).png img/$(f)_fr.pn
 SLIDES := project_presentation.pptx project_presentation_fr.pptx
 SOLUTION_FIGURES := $(foreach f,weight_height birth_diagnosis diagnosis_treatment treatment_flags \
                       aneurysm_count relative_count sporadic pack_years height_metres \
-                      weight_pounds packs_cigarettes proband_chain duplicates,img/sol_$(f).png)
+                      weight_pounds packs_cigarettes proband_chain duplicates,img/sol_$(f).png img/sol_$(f)_fr.png)
+SOLUTIONS := project_solutions.pptx project_solutions_fr.pptx
 
 .PHONY: all data docs slides
 all: data docs slides
 data: $(CLEAN) $(RAW)
 docs: data/cohort_clean_stats.pdf data/errors_and_fixes.pdf
-slides: $(SLIDES) solutions.pptx
+slides: $(SLIDES) $(SOLUTIONS)
 
 # 1. clean cohort
 $(CLEAN) &: make_data_curation.py birth_year_counts.tsv hta_numeric_stats.tsv
@@ -43,11 +44,11 @@ $(SLIDES): %.pptx: %.md $(FIGURES) fit_pptx.py
 	$(PANDOC) $< -o $@ --slide-level=2
 	$(PYTHON) fit_pptx.py $@
 
-# 6. the solutions deck: every error, an example, how to detect and fix it
+# 6. the solutions decks (English and French): every error, an example, how to detect and fix it
 $(SOLUTION_FIGURES) &: make_solution_figures.py slidefig.py $(RAW) data/cohort_clean.csv
 	$(PYTHON) make_solution_figures.py
 
-solutions.pptx: solutions.md $(SOLUTION_FIGURES) fit_pptx.py mark_files.py $(RAW)
+$(SOLUTIONS): %.pptx: %.md $(SOLUTION_FIGURES) fit_pptx.py mark_files.py $(RAW)
 	$(PANDOC) $< -o $@ --slide-level=2
 	$(PYTHON) fit_pptx.py $@
 	$(PYTHON) mark_files.py $< $@

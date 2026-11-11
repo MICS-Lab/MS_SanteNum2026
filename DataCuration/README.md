@@ -8,7 +8,7 @@ Everything is seeded, so the outputs are the same on every run.
 make          # everything below; make only redoes what is out of date
 make data     # data/cohort_clean.csv, data/family_trees.csv, then the corrupted files
 make docs     # data/cohort_clean_stats.pdf and data/errors_and_fixes.pdf
-make slides   # img/*.png, project_presentation.pptx, project_presentation_fr.pptx, solutions.pptx
+make slides   # img/*.png, project_presentation.pptx, project_presentation_fr.pptx, project_solutions.pptx, project_solutions_fr.pptx
 make -B ...   # rebuild even if up to date
 ```
 
@@ -49,8 +49,9 @@ The notebook is written for the easy file's errors: update them if you change `P
 
 ## Solutions deck
 
-`solutions.md` (for the teacher) goes through every error: for each format error a description, examples and the fix; for each logical error a description, an example, how to detect it and how to fix it, next to a plot.
+`project_solutions.md` (for the teacher) goes through every error: for each format error a description, examples and the fix; for each logical error a description, an example, how to detect it and how to fix it, next to a plot.
 Its plots come from `make_solution_figures.py` (`img/sol_*.png`): the logical errors are drawn from `cohort_raw_hard_logic.csv`, with the rows of its log in red.
+`project_solutions_fr.md` is the same deck in French, with the French plots (`img/sol_*_fr.png`).
 The examples quote patients of the default seeds: update them by hand if you change the seeds.
 Each heading names its errors (`{errors="date_iso"}`): `mark_files.py` reads the corruption logs and puts a dot, top right, for each file that has the error (green `easy_logic`, blue `easy`, orange `hard_logic`, red `hard`).
-`make slides` rebuilds it with the other decks.
+`make slides` rebuilds both with the other decks.
