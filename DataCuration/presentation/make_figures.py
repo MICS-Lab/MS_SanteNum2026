@@ -21,6 +21,9 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))  # slidefig, shared with the other deck
+
 from slidefig import (
     AMBER,
     BLUE,
@@ -35,8 +38,6 @@ from slidefig import (
     plt,
     save,
 )
-
-HERE = Path(__file__).resolve().parent
 
 # the figures are drawn in English, then in French for project_presentation_fr.md
 LANG = "en"
@@ -116,7 +117,7 @@ def header(ax, x, y, text, color, mono=False):
 
 def kinds(level: str) -> int:
     """Number of kinds of error injected in cohort_raw_<level>.csv, from its log."""
-    log = pd.read_csv(HERE / "data" / f"corruption_log_{level}.csv")
+    log = pd.read_csv(HERE.parent / "data" / f"corruption_log_{level}.csv")
     return log["error"].nunique()
 
 
@@ -319,7 +320,7 @@ def fig_family(out: Path) -> None:
 
 
 def fig_correlation(out: Path) -> None:
-    clean = pd.read_csv(HERE / "data" / "cohort_clean.csv")
+    clean = pd.read_csv(HERE.parent / "data" / "cohort_clean.csv")
     fig, axes = plt.subplots(
         1, 3, figsize=WIDE, gridspec_kw={"width_ratios": [1, 1, 1], "wspace": 0.35}
     )

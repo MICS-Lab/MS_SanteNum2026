@@ -237,7 +237,7 @@ def report(df: pd.DataFrame) -> str:
 
 def main() -> None:
     path = Path(
-        sys.argv[1] if len(sys.argv) > 1 else HERE / "data" / "cohort_clean.csv"
+        sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "data" / "cohort_clean.csv"
     )
     pdf = path.parent / f"{path.stem}_stats.pdf"
     subprocess.run(

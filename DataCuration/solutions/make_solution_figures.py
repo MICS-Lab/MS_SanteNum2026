@@ -21,12 +21,14 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))  # slidefig, shared with the other deck
+
 from slidefig import AMBER, BLUE, GREY, INK, RED, WIDE, arrow, blank, box, plt, save
 
-HERE = Path(__file__).resolve().parent
 # slidefig turns math text off, but the log axes write their ticks with it
 plt.rcParams["text.parse_math"] = True
-DATA = HERE / "data"
+DATA = HERE.parent / "data"
 SQUARE = (5.2, 4.4)  # one column of a two-column slide
 BLOCKS = range(1, 10)
 

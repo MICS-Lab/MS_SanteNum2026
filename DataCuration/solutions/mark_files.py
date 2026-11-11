@@ -40,7 +40,9 @@ def files_of(errors: list[str]) -> set[str]:
     """The levels whose corruption log has at least one of errors."""
     found = set()
     for level in FILES:
-        log = pd.read_csv(HERE / "data" / f"corruption_log_{level}.csv", dtype=str)
+        log = pd.read_csv(
+            HERE.parent / "data" / f"corruption_log_{level}.csv", dtype=str
+        )
         if log["error"].isin(errors).any():
             found.add(level)
     return found

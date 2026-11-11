@@ -798,7 +798,7 @@ def build(out: Path, all_relatives: bool = False) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("outdir", nargs="?", type=Path, default=SOURCE / "data")
+    parser.add_argument("outdir", nargs="?", type=Path, default=SOURCE.parent / "data")
     parser.add_argument(
         "--all-relatives",
         action="store_true",

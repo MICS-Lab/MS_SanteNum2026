@@ -57,3 +57,4 @@ and it is seeded, so everybody gets the same 240 patients.
 
 Each course folder is self-contained, with its own `Makefile`.
 In `Programming01/`, slides, figures and the French notebooks are generated: see [BUILDME.md](Programming01/BUILDME.md).
+`DataCuration/` has its own [README.md](DataCuration/README.md).

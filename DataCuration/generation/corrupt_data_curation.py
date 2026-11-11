@@ -707,7 +707,7 @@ def build(data: Path) -> None:
 
 
 def main() -> None:
-    build(Path(sys.argv[1] if len(sys.argv) > 1 else HERE / "data"))
+    build(Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parent / "data"))
 
 
 if __name__ == "__main__":
