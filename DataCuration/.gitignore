@@ -4,3 +4,5 @@ __pycache__/
 .ruff_cache/
 
 texte_exercice_centralesupélec.pdf
+data/*
+!data/errors_and_fixes.md
