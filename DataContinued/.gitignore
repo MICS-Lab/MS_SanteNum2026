@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.ruff_cache/
+
+# downloaded by the notebook and by `make data` (about 63 MB)
+imaging/data/
