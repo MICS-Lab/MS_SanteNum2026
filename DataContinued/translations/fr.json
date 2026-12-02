@@ -1,0 +1,944 @@
+{
+  "017be96f4f37": {
+    "en": "**Answer:** 3562",
+    "engine": "google",
+    "fr": "**Réponse :** 3562",
+    "status": "machine"
+  },
+  "05164806e293": {
+    "en": "# 1. Databases",
+    "engine": "google",
+    "fr": "# 1. Bases de données",
+    "status": "machine"
+  },
+  "054b125bf983": {
+    "en": "3D medical images",
+    "engine": "google",
+    "fr": "Images médicales 3D",
+    "status": "machine"
+  },
+  "05737d8756ad": {
+    "en": "## Greedy or lazy\n\n![](img/greedy_lazy.png)\n\n::: notes\nOne sentence, the same goal (the doses in parentheses), three patterns, three answers.\nGreedy, `\\(.*mg\\)`: by default `*` and `+` take as many characters as they can while\nthe pattern still matches. The match starts at the first parenthesis and ends at the\n**last** `mg)`, swallowing everything in between: one match, useless.\nLazy, `\\(.*?mg\\)`: `?` after the quantifier makes it take as few characters as\npossible. But \"as few as possible **while the whole pattern still matches**\", not \"never\ncross a parenthesis\": from the first parenthesis, `si douleur` does not end with `mg`,\nso `.*?` keeps growing past the `)` until it reaches `mg)`. The first match is still\ntoo long; the second, `(100 mg)`, is right.\nNegated class, `\\([^)]*mg\\)`: \"an opening parenthesis, anything but a closing one,\nthen `mg)`\". It cannot cross a `)`, so the match from `(si douleur` fails and the engine\nfinds `(40 mg)` and `(100 mg)`: the right answer.\nA second difference between the last two: `.` does not match a line break (unless\n`re.DOTALL`), and `[^)]` does. On a note where a parenthesis spans two lines,\n`\\(.*?\\)` finds nothing and `\\([^)]*\\)` finds it.\nRule of thumb: when you know which character ends the piece, write \"anything but that\ncharacter\".\n:::",
+    "engine": "google",
+    "fr": "## Gourmand ou paresseux\n\n![](img/greedy_lazy.png)\n\n::: notes\nUne phrase, un même objectif (les doses entre parenthèses), trois motifs, trois réponses.\nGourmand, `\\(.*mg\\)` : par défaut, `*` et `+` prennent autant de caractères que possible,\ntant que le motif correspond. La correspondance commence à la première parenthèse et se\ntermine au **dernier** `mg)`, en avalant tout ce qui est entre les deux : une seule\ncorrespondance, inutilisable.\nParesseux, `\\(.*?mg\\)` : un `?` après le quantificateur lui fait prendre aussi peu de\ncaractères que possible. Mais « le moins possible **tant que tout le motif correspond** »,\net non « ne jamais franchir une parenthèse » : depuis la première parenthèse, `si douleur`\nne se termine pas par `mg`, donc `.*?` continue de s'étendre au-delà du `)` jusqu'à\natteindre `mg)`. La première correspondance est encore trop longue ; la seconde,\n`(100 mg)`, est juste.\nClasse négative, `\\([^)]*mg\\)` : « une parenthèse ouvrante, tout sauf une parenthèse\nfermante, puis `mg)` ». Elle ne peut pas franchir un `)`, donc la correspondance qui part\nde `(si douleur` échoue, et le moteur trouve `(40 mg)` et `(100 mg)` : la bonne réponse.\nUne deuxième différence entre les deux derniers : `.` ne correspond pas à un saut de ligne\n(sauf avec `re.DOTALL`), alors que `[^)]` si. Sur une note où une parenthèse s'étend sur\ndeux lignes, `\\(.*?\\)` ne trouve rien et `\\([^)]*\\)` la trouve.\nRègle pratique : quand vous savez quel caractère termine le morceau, écrivez « tout sauf\nce caractère ».\n:::\n",
+    "status": "machine"
+  },
+  "076ed7fc7b97": {
+    "en": "**Answer.** No: `00000001.dcm` is at z = -207.5 mm, `00000002.dcm` at -137.5 mm, `00000003.dcm` at -112.5 mm. The file name says nothing about the position. Only `ImagePositionPatient` (or `InstanceNumber`) gives the order.",
+    "engine": "google",
+    "fr": "**Réponse.** Non : `00000001.dcm` est à z = -207,5 mm, `00000002.dcm` à -137,5 mm, `00000003.dcm` à -112,5 mm. Le nom du fichier ne dit rien sur le poste. Seul `ImagePositionPatient` (ou `InstanceNumber`) donne l'ordre.",
+    "status": "machine"
+  },
+  "07abc226b602": {
+    "en": "**Answer:** 4939",
+    "engine": "google",
+    "fr": "**Réponse :** 4939",
+    "status": "machine"
+  },
+  "0ac00d21bf0c": {
+    "en": "## The exercises\n\n- Answer to each question is one number\n- Make the query in DBeaver, then copy the number and the query\n\n\n_(The last cell runs your queries again and checks the answers)_\n\n::: notes\nThe notebook is only a place to hand in: the work happens in DBeaver. The check cell\nre-runs each query with Python's sqlite3 on the same files, so a query that does not\ngive the number written above it is flagged, and so is a wrong number. The expected\nanswers are stored as hashes: they cannot be read from the notebook.\nEncourage students to save their DBeaver scripts too: a query that works is worth\nkeeping.\n:::",
+    "engine": "google",
+    "fr": "## Les exercices\n\n- La réponse à chaque question est un nombre\n- Faire la requête dans DBeaver, puis copier le nombre et la requête\n\n\n_(La dernière cellule exécute à nouveau vos requêtes et vérifie les réponses)_\n\n::: notes\nLe notebook sert seulement à rendre le travail : tout se fait dans DBeaver. La cellule\nde vérification exécute de nouveau chaque requête avec le sqlite3 de Python sur les\nmêmes fichiers : une requête qui ne donne pas le nombre écrit au dessus est signalée,\ntout comme un nombre faux. Les réponses attendues sont stockées sous forme de hachages :\non ne peut pas les lire dans le notebook.\nEncouragez les étudiants à garder aussi leurs scripts DBeaver : une requête qui marche\nmérite d'être conservée.\n:::",
+    "status": "machine"
+  },
+  "0bcd647c66a5": {
+    "en": "**Bonus.** Build the volume yourself: read every file (with its pixels), sort the datasets by `z`, and stack their `pixel_array` into one array of shape `(133, 512, 512)` (`np.stack`).\nThe stored integers are not Hounsfield units yet: apply `RescaleSlope` and `RescaleIntercept` (`hu = pixels * slope + intercept`). What are the minimum and maximum, in HU?",
+    "engine": "google",
+    "fr": "**Bonus.** Créez le volume vous-même : lisez chaque fichier (avec ses pixels), triez les ensembles de données par `z` et empilez leurs `pixel_array` dans un tableau de forme `(133, 512, 512)` (`np.stack`).\nLes entiers stockés ne sont pas encore des unités Hounsfield : appliquez `RescaleSlope` et `RescaleIntercept` (`hu = pixels * slope + intercept`). Quels sont les minimum et maximum en HU ?",
+    "status": "machine"
+  },
+  "0ce14ec897d0": {
+    "en": "**Q17** · `anapath.sqlite`\n\nIn `anapath.sqlite`, how many pathology exams (`NO_EXAMEN`) have at least one lesion whose ADICAP label contains *adénocarcinome*?",
+    "engine": "google",
+    "fr": "**Q17** · `anapath.sqlite`\n\nEn `anapath.sqlite`, combien d'examens de pathologie (`NO_EXAMEN`) présentent au moins une lésion dont le libellé ADICAP contient *adénocarcinome* ?",
+    "status": "machine"
+  },
+  "0d71b0cf736e": {
+    "en": "## GROUP BY\n\n![](img/group_by.png)\n\n::: notes\nGROUP BY makes one group per distinct value, and the aggregate functions (`count`,\n`sum`, `avg`, `min`, `max`) compute one value per group.\nEvery column of SELECT must be either in the GROUP BY or inside an aggregate. SQLite\nis lenient and accepts other columns (it picks a value from one row of the group);\nmost databases refuse. Do not rely on it.\n:::",
+    "engine": "google",
+    "fr": "## GROUP BY\n\n![](img/group_by.png)\n\n::: notes\nGROUP BY fait un groupe par valeur distincte, et les fonctions d'agrégation (`count`,\n`sum`, `avg`, `min`, `max`) calculent une valeur par groupe.\nChaque colonne du SELECT doit être soit dans le GROUP BY, soit dans un agrégat. SQLite\nest tolérant et accepte d'autres colonnes (il prend la valeur d'une ligne du groupe) ;\nla plupart des bases refusent. Ne comptez pas dessus.\n:::",
+    "status": "machine"
+  },
+  "0d91a7c79bb7": {
+    "en": "## 5. Plotting one slice\n\nPlot the axial slice in the middle of the volume (`vol[:, :, k]`, with `k` half of the third dimension) with `plt.imshow`, in grey (`cmap=\"gray\"`).\n\nTwo details: the first axis of the array is the left/right axis, and `imshow` puts it vertically. Transpose the slice (`.T`) and use `origin=\"lower\"` to see the front of the head at the top.",
+    "engine": "google",
+    "fr": "## 5. Tracer une coupe\n\nTracez la coupe axiale au milieu du volume (`vol[:, :, k]`, avec `k` la moitié de la troisième dimension) avec `plt.imshow`, en gris (`cmap=\"gray\"`).\n\nDeux détails : le premier axe du tableau est l'axe gauche/droite, et `imshow` le met verticalement. Transposez la coupe (`.T`) et utilisez `origin=\"lower\"` pour voir l'avant de la tête en haut.",
+    "status": "machine"
+  },
+  "0e22ab8e5735": {
+    "en": "**Answer:** 158",
+    "engine": "google",
+    "fr": "**Réponse :** 158",
+    "status": "machine"
+  },
+  "0ed87b71a35a": {
+    "en": "Check it in NiiVue: click on the aneurysm. The coordinates of the crosshair are shown at the bottom of the viewer, in mm. Do they match?\n\nLast, plot the axial slice through the centre with the outline of the mask on top (`plt.contour(mask_slice.T, levels=[0.5], colors=\"red\")`), zoomed on the aneurysm.",
+    "engine": "google",
+    "fr": "Vérifiez-le dans NiiVue : cliquez sur l'anévrisme. Les coordonnées du réticule sont affichées en bas de la visionneuse, en mm. Est-ce qu'ils correspondent?\n\nEnfin, tracez la coupe axiale passant par le centre avec le contour du masque en haut (`plt.contour(mask_slice.T, levels=[0.5], colors=\"red\")`), zoomé sur l'anévrisme.",
+    "status": "machine"
+  },
+  "137b06a48abb": {
+    "en": "Before a note leaves the hospital, every piece of information that identifies the patient must go. Write a function `pseudonymize(text)` that replaces:\n\n- the patient (`M.` or `Mme`, a first name, a NAME in capitals) by `[PATIENT]`\n- the doctor (`Dr` and a name) by `[MEDECIN]`\n- every date, in the three formats, by `[DATE]`\n- the NIR by `[NIR]`, the phone numbers by `[TEL]`, the e-mail addresses by `[MAIL]`\n\nApply it to the five first notes and read them. Then check on the whole column that no NIR, phone or date is left.",
+    "engine": "google",
+    "fr": "Avant qu’une note ne quitte l’hôpital, chaque élément d’information permettant d’identifier le patient doit disparaître. Écrivez une fonction `pseudonymize(text)` qui remplace :\n\n- le patient (`M.` ou `Mme`, un prénom, un NOM en majuscules) par le `[PATIENT]`\n- le médecin (`Dr` et un nom) avant le `[MEDECIN]`\n- chaque date, dans les trois formats, avant le `[DATE]`\n- le NIR au `[NIR]`, les numéros de téléphone au `[TEL]`, les adresses e-mail au `[MAIL]`\n\nAppliquez-le aux cinq premières notes et lisez-les. Vérifiez ensuite sur toute la colonne qu'il ne reste aucun NIR, téléphone ou date.",
+    "status": "machine"
+  },
+  "142a70cfad35": {
+    "en": "## Named groups & Tips\n\n```python\nTA = r\"TA (?P<sys>\\d{2,3})/(?P<dia>\\d{2,3})\"\nm = re.search(TA, \"TA 140/77 mmHg\")\nm.group(\"sys\"), m.group(\"dia\")   # ('140', '77')\n```\n\n\n- Test on examples\n- Build the pattern step by step\n- Try it on **regex101.com**\n\n::: notes\n`(?P<name>...)` gives a group a name; it makes a long pattern readable and names the\ncolumns of `str.extract` directly.\n`str.extract` keeps the first match of each row, `str.extractall` every match (one row\nper match, with a second index level). Rows without a match get NaN, which is how you\nfind the notes your pattern misses.\n\nThe workflow that works: write a simple pattern, extract, count the NaN, look at five\nof them, extend the pattern, repeat. Never write the full pattern in one go.\nregex101 also has a debugger and a list of tests; it is the fastest way to understand\na pattern found online (or written by an AI assistant).\n:::",
+    "engine": "google",
+    "fr": "## Groupes nommés et conseils\n\n```python\nTA = r\"TA (?P<sys>\\d{2,3})/(?P<dia>\\d{2,3})\"\nm = re.search(TA, \"TA 140/77 mmHg\")\nm.group(\"sys\"), m.group(\"dia\")   # ('140', '77')\n```\n\n\n- Testez sur des exemples\n- Construisez le motif étape par étape\n- Essayez-le sur **regex101.com**\n\n::: notes\n`(?P<name>...)` donne un nom à un groupe ; il rend un long motif lisible et nomme les\ncolonnes de `str.extract` directement.\n`str.extract` conserve la première correspondance de chaque ligne, `str.extractall` chaque correspondance (une ligne\npar correspondance, avec un deuxième niveau d'index). Les lignes sans correspondance obtiennent NaN, c'est ainsi que vous\ntrouvez les notes qui manquent à votre motif.\n\nLe workflow qui fonctionne : écrire un motif simple, extraire, compter les NaN, en regarder\ncinq, étendre le motif, recommencer. N'écrivez jamais le motif complet en une seule fois.\nregex101 dispose également d'un débogueur et d'une liste de tests ; c'est le moyen le plus rapide de comprendre\nun motif trouvé en ligne (ou écrit par un assistant IA).\n:::",
+    "status": "machine"
+  },
+  "172be45d7765": {
+    "en": "**Answer:** 374",
+    "engine": "google",
+    "fr": "**Réponse :** 374",
+    "status": "machine"
+  },
+  "1b86987a3f4b": {
+    "en": "**Q11** · `pharma.sqlite`\n\nIn `pharma.sqlite`, a prescription (`prescription`) has several lines (`prescription_ligne`). What is the average number of lines per prescription? Round to **2 decimals**.",
+    "engine": "google",
+    "fr": "**Q11** · `pharma.sqlite`\n\nEn `pharma.sqlite`, une prescription (`prescription`) comporte plusieurs lignes (`prescription_ligne`). Quel est le nombre moyen de lignes par ordonnance ? Arrondissez à **2 décimales**.",
+    "status": "machine"
+  },
+  "1c5ec2ffa9ce": {
+    "en": "**Answer:** 6186",
+    "engine": "google",
+    "fr": "**Réponse :** 6186",
+    "status": "machine"
+  },
+  "1cf89a90a781": {
+    "en": "**Answer:** 872",
+    "engine": "google",
+    "fr": "**Réponse :** 872",
+    "status": "machine"
+  },
+  "1f0fe75efdff": {
+    "en": "**Answer:** 2.51",
+    "engine": "google",
+    "fr": "**Réponse :** 2.51",
+    "status": "machine"
+  },
+  "2043e1926d62": {
+    "en": "**Note.** Why not capture the pairs of digits with groups? A repeated group `(\\d{2}){4}` keeps only its last value. So the function works on the whole match (`m.group(0)`), keeps the digits only (`\\D` is *not a digit*), and rebuilds the number.",
+    "engine": "google",
+    "fr": "**Remarque.** Pourquoi ne pas capturer les paires de chiffres avec des groupes ? Un groupe répété `(\\d{2}){4}` ne conserve que sa dernière valeur. Ainsi, la fonction fonctionne sur toute la correspondance (`m.group(0)`), conserve uniquement les chiffres (`\\D` n'est *pas un chiffre*) et reconstruit le nombre.",
+    "status": "machine"
+  },
+  "2064cb643caa": {
+    "en": "SQL",
+    "engine": "google",
+    "fr": "SQL",
+    "status": "machine"
+  },
+  "233344034116": {
+    "en": "Run the cell below: it reads `data/notes.csv`, and downloads it from the course repository first if it is not next to the notebook.",
+    "engine": "google",
+    "fr": "Exécutez la cellule ci-dessous : elle lit `data/notes.csv` et la télécharge d'abord depuis le référentiel du cours si elle ne se trouve pas à côté du notebook.",
+    "status": "machine"
+  },
+  "26cd3be9bd26": {
+    "en": "Find all the dates written `dd/mm/yyyy` in the notes (`str.findall`), and count them. Then look at a few notes: are all the dates written that way?",
+    "engine": "google",
+    "fr": "Retrouvez toutes les dates écrites `dd/mm/yyyy` dans les notes (`str.findall`), et comptez-les. Regardez ensuite quelques notes : est-ce que toutes les dates sont écrites de cette façon ?",
+    "status": "machine"
+  },
+  "294a54418e2d": {
+    "en": "## DICOM or NIfTI?\n\n| | DICOM | NIfTI |\n|---|---|---|\n| Used by | scanners, PACS, the hospital | research, analysis, AI |\n| Files | one per slice (hundreds) | one per volume |\n| Header | dozens to hundreds of tags, identity included | voxel size and orientation only |\n| Python | `pydicom` | `nibabel` |\n| Viewers | any hospital station, 3D Slicer | NiiVue, 3D Slicer, ITK-SNAP, FSLeyes |\n\n::: notes\nYou receive DICOM from the hospital, you convert it to NIfTI to work.\nThe usual pipeline of an imaging project: export DICOM from the PACS, de-identify it,\nconvert to NIfTI with dcm2niix, then do everything else (segmentation, measurements,\ndeep learning) on NIfTI files.\nOther formats exist (NRRD in 3D Slicer, MHD in ITK, MGZ in FreeSurfer), and NiiVue and\nSlicer read most of them. The idea is always the same: an array, a voxel size, an\norientation.\n:::",
+    "engine": "google",
+    "fr": "## DICOM ou NIfTI ?\n\n| | DICOM | NIfTI |\n|---|---|---|\n| Utilisé par | scanners, PACS, l'hôpital | recherche, analyse, IA |\n| Fichiers | un par coupe (centaines) | un par volume |\n| En-tête | des dizaines à des centaines de tags, identité incluse | taille et orientation du voxel uniquement |\n| Python | `pydicom` | `nibabel` |\n| Visionneuses | n'importe quelle station hospitalière, 3D Slicer | NiiVue, coupeur 3D, ITK-SNAP, FSLeyes |\n\n::: notes\nVous recevez DICOM de l'hôpital, vous le convertissez en NIfTI pour travailler.\nLe pipeline habituel d'un projet d'imagerie : exporter DICOM depuis le PACS, le désidentifier,\nconvertir en NIfTI avec dcm2niix, puis faire tout le reste (segmentation, mesures,\ndeep learning) sur les fichiers NIfTI.\nD'autres formats existent (NRRD dans 3D Slicer, MHD dans ITK, MGZ dans FreeSurfer), et NiiVue et\nSlicer en a lu la plupart. L'idée est toujours la même : un tableau, une taille de voxel, un\norientation.\n:::",
+    "status": "machine"
+  },
+  "2ab7b40d64ad": {
+    "en": "**Q10** · `pmsi.sqlite`\n\nIn `pmsi.sqlite`, each row of `rum` is the stay of a patient in one unit, with its main diagnosis `dp` (an ICD-10 code). What is the most frequent main diagnosis? Answer with **its number of rows**.",
+    "engine": "google",
+    "fr": "**Q10** · `pmsi.sqlite`\n\nDans `pmsi.sqlite`, chaque ligne de `rum` représente le séjour d'un patient dans une unité, avec son diagnostic principal `dp` (un code CIM-10). Quel est le diagnostic principal le plus fréquent ? Répondez avec **son nombre de lignes**.",
+    "status": "machine"
+  },
+  "3172c4ae8fee": {
+    "en": "Regular expressions",
+    "engine": "google",
+    "fr": "Expressions régulières",
+    "status": "machine"
+  },
+  "347b214c0f4b": {
+    "en": "### The order of the slices\n\nRead every file **without its pixels** (`pydicom.dcmread(f, stop_before_pixels=True)`, much faster), and build a list of tuples `(file name, InstanceNumber, z)`, where `z` is the third value of `ImagePositionPatient` (the position of the slice, in mm).\nPrint the first five tuples. Are the files named in the order of the slices?",
+    "engine": "google",
+    "fr": "### L'ordre des coupes\n\nLisez chaque fichier **sans ses pixels** (`pydicom.dcmread(f, stop_before_pixels=True)`, beaucoup plus rapide) et construisez une liste de tuples `(file name, InstanceNumber, z)`, où `z` est la troisième valeur de `ImagePositionPatient` (la position de la coupe, en mm).\nImprimez les cinq premiers tuples. Les fichiers sont-ils nommés dans l'ordre des coupes ?",
+    "status": "machine"
+  },
+  "371968a793a4": {
+    "en": "**Answer:** 442",
+    "engine": "google",
+    "fr": "**Réponse :** 442",
+    "status": "machine"
+  },
+  "38771fd36d71": {
+    "en": "## 3. Normalizing",
+    "engine": "google",
+    "fr": "## 3. Normaliser",
+    "status": "machine"
+  },
+  "3932386b63c4": {
+    "en": "### Identifying fields\n\nA hospital DICOM file holds the identity of the patient. This one was de-identified before it was published.\nPrint the value of each tag below (use `ds.get(keyword)`, which returns `None` instead of an error when a tag is absent), and sort them into three groups: **empty or absent**, **replaced by a pseudonym or a fake value**, **left as they were**.\n\n`PatientName`, `PatientID`, `PatientBirthDate`, `PatientSex`, `PatientAge`, `StudyDate`, `ReferringPhysicianName`, `InstitutionName`, `AccessionNumber`, `StudyInstanceUID`\n\nThen print `PatientIdentityRemoved` and `DeidentificationMethod`: what do they tell you?",
+    "engine": "google",
+    "fr": "### Identifier les champs\n\nUn fichier DICOM hospitalier contient l’identité du patient. Celui-ci a été anonymisé avant sa publication.\nImprimez la valeur de chaque balise ci-dessous (utilisez `ds.get(keyword)`, qui renvoie `None` au lieu d'une erreur lorsqu'une balise est absente), et triez-les en trois groupes : **vides ou absents**, **remplacés par un pseudonyme ou une fausse valeur**, **laissés tels quels**.\n\n`PatientName`, `PatientID`, `PatientBirthDate`, `PatientSex`, `PatientAge`, `StudyDate`, `ReferringPhysicianName`, `InstitutionName`, `AccessionNumber`, `StudyInstanceUID`\n\nImprimez ensuite `PatientIdentityRemoved` et `DeidentificationMethod` : que vous disent-ils ?",
+    "status": "machine"
+  },
+  "3ea6f51da11b": {
+    "en": "**Q16** · `imagerie.sqlite`\n\nIn `imagerie.sqlite`, how many imaging studies (`study`) are of a procedure whose name contains *crâne* (the skull)?",
+    "engine": "google",
+    "fr": "**Q16** · `imagerie.sqlite`\n\nEn `imagerie.sqlite`, combien d'études d'imagerie (`study`) concernent une procédure dont le nom contient *crâne* (le crâne) ?",
+    "status": "machine"
+  },
+  "3ee5f6f2613f": {
+    "en": "**Q18** · `gam.sqlite`\n\nHow many patients of `T_PATIENT` have **never** had a stay? (`LEFT JOIN`)",
+    "engine": "google",
+    "fr": "**Q18** · `gam.sqlite`\n\nCombien de patients du `T_PATIENT` n'ont **jamais** eu de séjour ? (`LEFT JOIN`)",
+    "status": "machine"
+  },
+  "40c25f098a8f": {
+    "en": "Each note has one sentence `Traitement : <drug> <dose><unit> x<n>/j.`\nWith `str.extract` and **named groups** (`(?P<name>...)`), build a DataFrame `treatment` with four columns: `drug`, `dose`, `unit`, `per_day`.\nCheck that no row is `NaN` (`.isna().sum()`).",
+    "engine": "google",
+    "fr": "Chaque note comporte une phrase `Traitement : <drug> <dose><unit> x<n>/j.`\nAvec `str.extract` et **groupes nommés** (`(?P<name>...)`), construisez un DataFrame `treatment` avec quatre colonnes : `drug`, `dose`, `unit`, `per_day`.\nVérifiez qu'aucune ligne n'est `NaN` (`.isna().sum()`).",
+    "status": "machine"
+  },
+  "40fcd116c742": {
+    "en": "**Answer.** No: the notes also write `2023-01-09` and `3 mai 2023`. Part 3 normalizes the three formats.",
+    "engine": "google",
+    "fr": "**Réponse.** Non : les notes écrivent également `2023-01-09` et `3 mai 2023`. La partie 3 normalise les trois formats.",
+    "status": "machine"
+  },
+  "4196fdf155f8": {
+    "en": "**Answer:** 5",
+    "engine": "google",
+    "fr": "**Réponse :** 5",
+    "status": "machine"
+  },
+  "42ae5e508d5f": {
+    "en": "## 4. Joining several files\n\nOpen `gam.sqlite` and `ATTACH` the other files (the cell at the top prints the lines to copy). The patient and the stay have a different column name in each file.",
+    "engine": "google",
+    "fr": "## 4. Joindre plusieurs fichiers\n\nOuvrez `gam.sqlite` et `ATTACH` les autres fichiers (la cellule en haut imprime les lignes à copier). Le patient et le séjour ont un nom de colonne différent dans chaque fichier.",
+    "status": "machine"
+  },
+  "4510f6cdf478": {
+    "en": "**Answer:** ",
+    "engine": "google",
+    "fr": "**Réponse :**",
+    "status": "machine"
+  },
+  "4574c19362d7": {
+    "en": "Blood pressure is written `TA 140/77 mmHg`. Extract the systolic and diastolic pressures into two integer columns of `notes`, `sys` and `dia`.\nHow many notes have a systolic pressure of 140 or more?",
+    "engine": "google",
+    "fr": "La tension artérielle s'écrit `TA 140/77 mmHg`. Extrayez les pressions systoliques et diastoliques en deux colonnes entières de `notes`, `sys` et `dia`.\nCombien de notes ont une pression systolique de 140 ou plus ?",
+    "status": "machine"
+  },
+  "45e4650844a7": {
+    "en": "**Answer:** 103",
+    "engine": "google",
+    "fr": "**Réponse :** 103",
+    "status": "machine"
+  },
+  "4653287a89c0": {
+    "en": "The dates come in three formats: `05/05/2023`, `2023-05-05` and `5 mai 2023`. Write a function `to_iso(text)` that rewrites **every** date of a text as `2023-05-05`, with `re.sub`:\n\n- one call for `dd/mm/yyyy`, using the groups in the replacement (`r\"\\3-\\2-\\1\"`)\n- one call for `d mois yyyy`, with a **function** as replacement, and the dictionary `MONTHS` below\n\nApply it to the whole column (`.apply`), and check: how many dates are left that are not in ISO format?",
+    "engine": "google",
+    "fr": "Les dates se présentent sous trois formats : `05/05/2023`, `2023-05-05` et `5 mai 2023`. Écrivez une fonction `to_iso(text)` qui réécrit **chaque** date d'un texte comme `2023-05-05`, avec `re.sub` :\n\n- un appel pour `dd/mm/yyyy`, en utilisant les groupes en remplacement (`r\"\\3-\\2-\\1\"`)\n- un appel pour `d mois yyyy`, avec une **fonction** en remplacement, et le dictionnaire `MONTHS` ci-dessous\n\nAppliquez-le à toute la colonne (`.apply`), et vérifiez : combien de dates reste-t-il qui ne sont pas au format ISO ?",
+    "status": "machine"
+  },
+  "49c03988cd9d": {
+    "en": "**Answer:** 6455",
+    "engine": "google",
+    "fr": "**Réponse :** 6455",
+    "status": "machine"
+  },
+  "4a27b25e095a": {
+    "en": "`nib.load` reads only the header. Get the voxels as a numpy array called `vol` (`img.get_fdata()`), and print its minimum, its maximum and its mean.\nMRI intensities have no unit: unlike CT, they are only meaningful relative to each other.",
+    "engine": "google",
+    "fr": "`nib.load` lit uniquement l'en-tête. Obtenez les voxels sous forme de tableau numpy appelé `vol` (`img.get_fdata()`) et imprimez son minimum, son maximum et sa moyenne.\nLes intensités IRM n’ont pas d’unité : contrairement au scanner, elles n’ont de sens que les unes par rapport aux autres.",
+    "status": "machine"
+  },
+  "4aeba9df6531": {
+    "en": "Print the 1st, 50th, 99th and 99.9th percentiles of the intensities (`np.percentile`). Which fraction of the voxels is brighter than the 99th percentile?",
+    "engine": "google",
+    "fr": "Imprimez les 1er, 50e, 99e et 99,9e centiles des intensités (`np.percentile`). Quelle fraction des voxels est plus brillante que le 99e centile ?",
+    "status": "machine"
+  },
+  "4d22c39ae850": {
+    "en": "## DICOM files are not in order\n\n![](img/slice_order.png)\n\n::: notes\nThe 133 files of this CT are called 00000001.dcm to 00000133.dcm, and the file name\nsays nothing about where the slice is: sort them by name and the volume is a\nshuffled deck of cards.\nThe only reliable order is ImagePositionPatient (or, less reliably, InstanceNumber).\nEvery conversion tool sorts the slices by position; if you stack DICOM slices by\nhand, you must do it too. That is exercise 2 of the notebook.\n:::",
+    "engine": "google",
+    "fr": "## Les fichiers DICOM ne sont pas en ordre\n\n![](img/slice_order.png)\n\n::: notes\nLes 133 fichiers de ce CT s'appellent 00000001.dcm à 00000133.dcm, et le nom du fichier\nne dit rien sur l'endroit où se trouve la coupe : triez-les par nom et le volume est un\njeu de cartes mélangé.\nLe seul ordre fiable est ImagePositionPatient (ou, de manière moins fiable, InstanceNumber).\nChaque outil de conversion trie les coupes par position ; si vous empilez les coupes DICOM par\nmain, tu dois le faire aussi. C'est l'exercice 2 du cahier.\n:::",
+    "status": "machine"
+  },
+  "4f49e7c487d9": {
+    "en": "## 1. Finding",
+    "engine": "google",
+    "fr": "## 1. Trouver",
+    "status": "machine"
+  },
+  "50afb634edae": {
+    "en": "## Most health data is text\n\n- Discharge letters, operative reports, imaging reports, nurse notes\n- Doses typed by hand: `1 g`, `1g`, `1000 mg`, `1,5 g`\n- Dates in three formats in the same file...\n\nA regular expression describes the **shape** of what you look for: \"digits, maybe a comma and more digits, then a unit\".\n\n::: notes\nIn a hospital data warehouse, most of the information about a patient is in documents,\nnot in tables: the diagnosis is coded for billing, but the dose actually given, the\nsize of the tumour, the smoking history are in the text.\nRegular expressions are the first tool to get structured values out of that text:\nfind, extract, validate, replace. They are also how you pseudonymise a note before it\nleaves the hospital (last exercise).\nThey do not understand language: for \"no sign of pneumonia\", a regex finds\n\"pneumonia\". Negation and context need NLP, which is another course.\n:::",
+    "engine": "google",
+    "fr": "## La plupart des données de santé sont sous forme de texte\n\n- Lettres de sortie, rapports opératoires, rapports d'imagerie, notes d'infirmière\n- Doses tapées à la main : `1 g`, `1g`, `1000 mg`, `1,5 g`\n- Dates en trois formats dans le même fichier...\n\nUne expression régulière décrit la **forme** de ce que vous recherchez : \"des chiffres, peut-être une virgule et plus de chiffres, puis une unité\".\n\n::: notes\nDans un entrepôt de données hospitalier, la plupart des informations sur un patient se trouvent dans des documents,\npas dans des tables : le diagnostic est codé pour la facturation, mais la dose effectivement administrée, la\ntaille de la tumeur, les antécédents de tabagisme sont dans le texte.\nLes expressions régulières sont le premier outil pour extraire des valeurs structurées de ce texte :\ntrouver, extraire, valider, remplacer. C'est aussi ainsi que vous pseudonymisez une note avant qu'elle\nquitte l'hôpital (dernier exercice).\nIls ne comprennent pas le langage : pour \"aucun signe de pneumonie\", une regex trouve\n\"pneumonie\". La négation et le contexte ont besoin du TAL (NLP), qui est un autre cours.\n:::",
+    "status": "machine"
+  },
+  "515a6181fb35": {
+    "en": "## De-identification\n\nA DICOM header can hold: name, birth date, sex, patient ID, accession number, dates, referring physician, institution, sometimes text burnt into the pixels.\n\n- Before any research use, these tags are removed or replaced (DICOM PS3.15 defines profiles for that)\n- `PatientIdentityRemoved = 'YES'` and `DeidentificationMethod` say it was done\n- The UIDs are replaced too: they can be traced back to the hospital\n\n::: notes\nGDPR applies: a DICOM file from a hospital is personal health data. Removing the name\nis not enough. Dates combined with an age and a rare disease can identify someone;\nthe accession number links back to the hospital information system.\nThe LIDC files have been through a de-identification pipeline, and they say so in\nthe header. In the notebook, students list the identifying fields and check what is\nleft in them.\nAlso mention burnt-in text: ultrasound and some screenshots have the name written in\nthe pixels themselves, which no tag editing removes.\n:::\n\n# 3. NIfTI, the research format",
+    "engine": "google",
+    "fr": "## Désidentification\n\nUn en-tête DICOM peut contenir : nom, date de naissance, sexe, identifiant du patient, numéro d'accession, dates, médecin référent, institution, parfois du texte gravé dans les pixels.\n\n- Avant toute utilisation en recherche, ces balises sont supprimées ou remplacées (DICOM PS3.15 définit des profils pour cela)\n- `PatientIdentityRemoved = 'YES'` et `DeidentificationMethod` disent que c'est fait\n- Les UID sont également remplacés : ils peuvent être retracés jusqu'à l'hôpital\n\n::: notes\nLe RGPD s'applique : un fichier DICOM provenant d'un hôpital est une donnée de santé personnelle. Supprimer le nom\nn'est pas suffisant. Les dates combinées à un âge et à une maladie rare permettent d’identifier quelqu’un ;\nle numéro d'accession renvoie au système d'information de l'hôpital.\nLes fichiers LIDC ont fait l'objet d'un processus de désidentification, et ils le disent dans\nl'en-tête. Dans le notebook, les étudiants listent les champs d'identification et vérifient ce qui\ny reste.\nMentionnez également le texte gravé : les échographies et certaines captures d'écran portent le nom écrit dans\nles pixels eux-mêmes, qu'aucune modification de balise ne supprime.\n:::\n\n# 3. NIfTI, le format de recherche",
+    "status": "machine"
+  },
+  "54a05abafb90": {
+    "en": "**Q9** · `gam.sqlite`\n\nHow many patients have **more than 3** stays?",
+    "engine": "google",
+    "fr": "**Q9** · `gam.sqlite`\n\nCombien de patients ont **plus de 3** séjours ?",
+    "status": "machine"
+  },
+  "56c219939984": {
+    "en": "## 6. The intensity histogram\n\nPlot the histogram of all the voxels (`plt.hist(vol.ravel(), bins=200)`), with a logarithmic vertical axis (`plt.yscale(\"log\")`).\nWhere is the air around the head? Where is the brain? Where are the vessels?",
+    "engine": "google",
+    "fr": "## 6. L'histogramme d'intensité\n\nTracez l'histogramme de tous les voxels (`plt.hist(vol.ravel(), bins=200)`), avec un axe vertical logarithmique (`plt.yscale(\"log\")`).\nOù est l’air autour de la tête ? Où est le cerveau ? Où sont les vaisseaux ?",
+    "status": "machine"
+  },
+  "57ad11458b0a": {
+    "en": "## NULL is not a value\n\n```sql\nSELECT count(*) FROM T_PATIENT\nWHERE PAT_SEXE = NULL;     -- always 0\n\nSELECT count(*) FROM T_PATIENT\nWHERE PAT_SEXE IS NULL;    -- the right way\n\nSELECT count(*) FROM T_PATIENT\nWHERE PAT_SEXE <> 'F';     -- NULLs left out\n```\n\n\nAny comparison with NULL is neither true nor false: the row is dropped.\n\n::: notes\nNULL means \"unknown\". Is an unknown sex equal to NULL? Unknown. Is it different from\n'F'? Unknown too. WHERE keeps only the rows where the condition is true, so the NULLs\nsilently disappear from both `= 'F'` and `<> 'F'`.\n`IS NULL`, `IS NOT NULL`, and `coalesce(x, 'unknown')` to replace them.\n`count(*)` counts rows, `count(col)` counts the non NULL values of `col`, and `avg`,\n`sum` ignore NULLs. This is behind several exercises.\n:::\n\n# 3. Aggregating",
+    "engine": "google",
+    "fr": "## NULL n'est pas une valeur\n\n```sql\nSELECT count(*) FROM T_PATIENT\nWHERE PAT_SEXE = NULL;     -- always 0\n\nSELECT count(*) FROM T_PATIENT\nWHERE PAT_SEXE IS NULL;    -- the right way\n\nSELECT count(*) FROM T_PATIENT\nWHERE PAT_SEXE <> 'F';     -- NULLs left out\n```\n\n\nToute comparaison avec NULL n'est ni vraie ni fausse : la ligne est supprimée.\n\n::: notes\nNULL veut dire « inconnu ». Un sexe inconnu est-il égal à NULL ? Inconnu. Est-il\ndifférent de 'F' ? Inconnu aussi. WHERE ne garde que les lignes où la condition est\nvraie, donc les NULL disparaissent sans bruit de `= 'F'` comme de `<> 'F'`.\n`IS NULL`, `IS NOT NULL`, et `coalesce(x, 'inconnu')` pour les remplacer.\n`count(*)` compte les lignes, `count(col)` les valeurs non NULL de `col`, et `avg`,\n`sum` ignorent les NULL. Plusieurs exercices reposent là dessus.\n:::\n\n# 3. Agrégation",
+    "status": "machine"
+  },
+  "58bc7ea8372b": {
+    "en": "## RIGHT JOIN and LEFT JOIN\n\n![](img/joins_right_left.png)\n\n::: notes\nBetween the two extremes, keep the strays of one side only.\nRIGHT JOIN keeps every row of the right table (the joined one): the stay of the unknown\npatient is kept, with NULL for everything that comes from `patients`.\nLEFT JOIN keeps every row of the left table (the one after FROM): the patient without a\nstay is kept, with NULL for the stay. That is how you find what is missing, with\n`WHERE s.SEJ_NUM IS NULL` (\"patients without any stay\").\nA RIGHT JOIN is a LEFT JOIN with the two tables swapped, and most people write it that\nway: LEFT JOIN is the one you will see everywhere.\nSQLite accepts RIGHT and FULL OUTER JOIN since version 3.39 (2022). Older versions only\nhave INNER and LEFT, which is why older tutorials write a FULL JOIN as two LEFT JOINs\nglued with UNION.\n:::",
+    "engine": "google",
+    "fr": "## RIGHT JOIN et LEFT JOIN\n\n![](img/joins_right_left.png)\n\n::: notes\nEntre les deux extrêmes : garder les intrus d'un seul côté.\nRIGHT JOIN garde toutes les lignes de la table de droite (celle qu'on joint) : le séjour\ndu patient inconnu est gardé, avec NULL pour tout ce qui vient de `patients`.\nLEFT JOIN garde toutes les lignes de la table de gauche (celle du FROM) : le patient\nsans séjour est gardé, avec NULL pour le séjour. C'est ainsi qu'on trouve ce qui manque,\navec `WHERE s.SEJ_NUM IS NULL` (« les patients sans aucun séjour »).\nUn RIGHT JOIN est un LEFT JOIN avec les deux tables inversées, et c'est ainsi que la\nplupart des gens l'écrivent : LEFT JOIN est celui qu'on rencontre partout.\nSQLite accepte RIGHT et FULL OUTER JOIN depuis la version 3.39 (2022). Les versions plus\nanciennes n'ont que INNER et LEFT, d'où les vieux tutoriels qui écrivent un FULL JOIN\ncomme deux LEFT JOIN réunis par UNION.\n:::",
+    "status": "machine"
+  },
+  "59505ea8750e": {
+    "en": "**Q1** · `gam.sqlite`\n\nHow many patients are there in `T_PATIENT`?",
+    "engine": "google",
+    "fr": "**Q1** · `gam.sqlite`\n\nCombien y a-t-il de patients en `T_PATIENT` ?",
+    "status": "machine"
+  },
+  "595269fb6288": {
+    "en": "## 8. From 3D to 2D: the maximum intensity projection\n\nA maximum intensity projection (MIP) keeps, along each ray through the volume, the brightest voxel: on an angiography, it shows the whole tree of vessels at once.\nIn numpy it is `vol.max(axis=...)`. Plot the projection seen **from the front** (along the front/back axis) and the one seen **from the side** (along the left/right axis), side by side, with the right aspect ratio.\n\nTip: the projection is bright everywhere; set `vmin` to its median (`np.median`) to see the vessels.",
+    "engine": "google",
+    "fr": "## 8. De la 3D à la 2D : la projection à intensité maximale\n\nUne projection d'intensité maximale (MIP) conserve, le long de chaque rayon traversant le volume, le voxel le plus brillant : sur une angiographie, elle montre d'un seul coup l'ensemble de l'arbre vasculaire.\nDans numpy, c'est `vol.max(axis=...)`. Tracez la projection vue **de face** (le long de l'axe avant/arrière) et celle vue **de côté** (le long de l'axe gauche/droite), côte à côte, avec le bon rapport hauteur/largeur.\n\nAstuce : la projection est lumineuse partout ; réglez `vmin` sur sa médiane (`np.median`) pour voir les vaisseaux.",
+    "status": "machine"
+  },
+  "5a85d86e4b18": {
+    "en": "Digital Health, Mastère Spécialisé · 2026",
+    "engine": "google",
+    "fr": "Santé numérique, Mastère Spécialisé · 2026",
+    "status": "machine"
+  },
+  "5d43603c6e00": {
+    "en": "Load the new NIfTI with `nib.load`, and print its shape and its voxel size (`img.header.get_zooms()`).\nCompare with the DICOM: number of files, `Rows`, `Columns`, `PixelSpacing`, `SliceThickness`. Then open the `.json` file: which DICOM information did dcm2niix keep?",
+    "engine": "google",
+    "fr": "Chargez le nouveau NIfTI avec `nib.load`, et imprimez sa forme et sa taille de voxel (`img.header.get_zooms()`).\nComparez avec le DICOM : nombre de fichiers, `Rows`, `Columns`, `PixelSpacing`, `SliceThickness`. Ouvrez ensuite le fichier `.json` : quelles informations DICOM dcm2niix a-t-il conservées ?",
+    "status": "machine"
+  },
+  "6024852187ca": {
+    "en": "Lecture and exercises",
+    "engine": "google",
+    "fr": "Cours et exercices",
+    "status": "machine"
+  },
+  "62dcea74e809": {
+    "en": "**Answer:** 96",
+    "engine": "google",
+    "fr": "**Réponse :** 96",
+    "status": "machine"
+  },
+  "6305cd02d272": {
+    "en": "## One table for everything?\n\n![](img/flat_table.png)\n\n::: notes\nThe first idea is often one big table, like a spreadsheet: one row per stay, with\neverything about the patient and the unit on the same row.\nLook at what it costs. MARTIN has three stays, so his name and birth date are written\nthree times; \"Cardiologie\" is written each time someone goes there. In the real file,\n3562 patients have 4552 stays and 7476 unit movements: the same facts copied thousands\nof times.\nCopies drift apart. Someone corrects a typo in one row and not in the others, or types\nthe date again and gets it wrong: which birth date of MARTIN is true? The table cannot\ntell. Changing a fact means finding every copy (and missing one), and a fact can only\nexist when there is a row for it: a unit with no stay yet cannot be recorded at all.\n:::",
+    "engine": "google",
+    "fr": "## Une table pour tout ?\n\n![](img/flat_table.png)\n\n::: notes\nLa première idée est souvent une seule grande table, comme un tableur : une ligne par\nséjour, avec tout ce qui concerne le patient et l'unité sur la même ligne.\nRegardez ce que cela coûte. MARTIN a trois séjours, donc son nom et sa date de naissance\nsont écrits trois fois ; « Cardiologie » est réécrit chaque fois que quelqu'un y passe.\nDans le vrai fichier, 3562 patients ont 4552 séjours et 7476 mouvements : les mêmes faits\ncopiés des milliers de fois.\nLes copies finissent par diverger. Quelqu'un corrige une faute dans une ligne et pas dans\nles autres, ou retape la date et se trompe : quelle date de naissance de MARTIN est la\nbonne ? La table ne peut pas le dire. Modifier un fait oblige à retrouver chaque copie (et\non en oublie une), et un fait n'existe que s'il y a une ligne pour le porter : une unité\nqui n'a encore aucun séjour ne peut pas être enregistrée.\n:::\n",
+    "status": "machine"
+  },
+  "66f563c374be": {
+    "en": "**Answer.** The huge peak at 0 is the air (and the zero padding). The bulk of the brain is around 50 to 200, and the vessels are the long tail of rare, very bright voxels: 1 % of the voxels are above the 99th percentile (about 200), and they hold most of the arteries.",
+    "engine": "google",
+    "fr": "**Réponse.** L'énorme pic à 0 est l'air (et le remplissage nul). La majeure partie du cerveau est d'environ 50 à 200 vaisseaux, et les vaisseaux sont la longue queue de voxels rares et très brillants : 1 % des voxels sont au-dessus du 99e centile (environ 200) et ils contiennent la plupart des artères.",
+    "status": "machine"
+  },
+  "6731482c4f86": {
+    "en": "`dose` is text, with a decimal comma. Convert it to a float (`.str.replace(\",\", \".\")` then `.astype(float)`).\nParacetamol is written in `g` or in `mg`: compute the daily paracetamol dose of each note **in mg** (dose x number per day), and its mean.",
+    "engine": "google",
+    "fr": "`dose` est du texte, avec une virgule décimale. Convertissez-le en float (`.str.replace(\",\", \".\")` puis `.astype(float)`).\nLe paracétamol s'écrit en `g` ou en `mg` : calculez la dose quotidienne de paracétamol de chaque note **en mg** (dose x nombre par jour), et sa moyenne.",
+    "status": "machine"
+  },
+  "696008df442d": {
+    "en": "**Q7** · `gam.sqlite`\n\nHow many distinct patients have at least one stay in `T_SEJOUR`?",
+    "engine": "google",
+    "fr": "**Q7** · `gam.sqlite`\n\nCombien de patients distincts ont au moins un séjour en `T_SEJOUR` ?",
+    "status": "machine"
+  },
+  "6992dac45e63": {
+    "en": "**Q8** · `gam.sqlite`\n\nWhat is the largest number of stays of a single patient?",
+    "engine": "google",
+    "fr": "**Q8** · `gam.sqlite`\n\nQuel est le plus grand nombre de séjours d’un même patient ?",
+    "status": "machine"
+  },
+  "69f2331ce23f": {
+    "en": "Print the full text of the first note (`notes.loc[0, \"text\"]`), and store it in a variable `note`. Read it: which pieces of information would you like to extract?",
+    "engine": "google",
+    "fr": "Imprimez le texte intégral de la première note (`notes.loc[0, \"text\"]`) et stockez-le dans une variable `note`. Lisez-le : quelles informations souhaiteriez-vous extraire ?",
+    "status": "machine"
+  },
+  "6a6ad64ed90d": {
+    "en": "**Answer.** The centre is voxel `(166, 273, 84)`, that is `(-3.75, 23.44, 8.40)` mm.",
+    "engine": "google",
+    "fr": "**Réponse.** Le centre est le voxel `(166, 273, 84)`, soit `(-3.75, 23.44, 8.40)` mm.",
+    "status": "machine"
+  },
+  "6a862bf825c4": {
+    "en": "How many notes mention a cerebral aneurysm, code `I67.1`? Use `str.contains`. Careful: the dot is special.",
+    "engine": "google",
+    "fr": "Combien de notes mentionnent un anévrisme cérébral, code `I67.1` ? Utilisez `str.contains`. Attention : le point est particulier.",
+    "status": "machine"
+  },
+  "6aaa7c983691": {
+    "en": "## Bonus: the same in 3D Slicer\n\n1. In Slicer, open the **DICOM** module, *Import DICOM files*, and choose `data/LIDC-IDRI-0001`. How many patients, studies and series does it find? *Load* the series.\n2. *Add Data*: open `sub-013_angio.nii.gz`, and `sub-013_aneurysm_mask.nii.gz` with the *Segmentation* box ticked.\n3. In the **Segment Statistics** module, compute the volume of the segment. Is it the volume you found in question 10?\n4. In **Volume Rendering**, show the angiography in 3D (preset *MR-Angio*).",
+    "engine": "google",
+    "fr": "## Bonus : idem dans 3D Slicer\n\n1. Dans Slicer, ouvrez le module **DICOM**, *Importer des fichiers DICOM* et choisissez `data/LIDC-IDRI-0001`. Combien de patients, d’études et de séries trouve-t-il ? *Charger* la série.\n2. *Ajouter des données* : ouvrez `sub-013_angio.nii.gz`, et `sub-013_aneurysm_mask.nii.gz` avec la case *Segmentation* cochée.\n3. Dans le module **Segment Statistics**, calculez le volume du segment. Est-ce le volume que vous avez trouvé à la question 10 ?\n4. Dans **Volume Rendering**, affichez l'angiographie en 3D (préréglage *MR-Angio*).",
+    "status": "machine"
+  },
+  "6b207e8ad385": {
+    "en": "**Answer.** In a time of flight angiography, the signal of tissues that stay in place is suppressed, and the blood that flows into the slice is bright: arteries stand out. The circle of Willis is the ring of arteries under the brain, at the level of the optic chiasm.",
+    "engine": "google",
+    "fr": "**Réponse.** Dans une angiographie à temps de vol, le signal des tissus qui restent en place est supprimé et le sang qui coule dans la coupe est brillant : les artères ressortent. Le cercle de Willis est l'anneau des artères situées sous le cerveau, au niveau du chiasma optique.",
+    "status": "machine"
+  },
+  "6c081c57f37c": {
+    "en": "## A volume is a 3D array\n\n![](img/three_planes.png)\n\n::: notes\nA CT or an MRI is a stack of 2D images, and in Python it becomes one numpy array with\nthree axes. Each cell is a voxel (a volume pixel), with one intensity.\nThis one is the brain angiography we open in the exercises: 350 x 448 x 144 voxels.\nThree ways to cut it, three names doctors use every day: axial (seen from the feet),\ncoronal (seen from the front), sagittal (seen from the side).\nNote the aspect: the voxels are 0.47 mm wide but 0.7 mm thick. They are not cubes, so\na slice drawn with square pixels is stretched. The voxel size is part of the image,\nnot a detail.\n:::",
+    "engine": "google",
+    "fr": "## Un volume est un tableau 3D\n\n![](img/three_planes.png)\n\n::: notes\nUn scanner ou une IRM est une pile d'images 2D, et en Python, cela devient un tableau numpy avec\ntrois axes. Chaque cellule est un voxel (un pixel de volume), avec une intensité.\nCelle-ci est l'angiographie cérébrale que nous ouvrons dans les exercices : 350 x 448 x 144 voxels.\nTrois façons de la couper, trois noms que les médecins utilisent au quotidien : axial (vu des pieds),\ncoronal (vu de face), sagittal (vu de côté).\nNotez l'aspect : les voxels font 0,47 mm de large mais 0,7 mm d'épaisseur. Ce ne sont pas des cubes, donc\nune coupe dessinée avec des pixels carrés est étirée. La taille du voxel fait partie de l'image,\npas un détail.\n:::",
+    "status": "machine"
+  },
+  "6c471f16a527": {
+    "en": "Review and exercises",
+    "engine": "google",
+    "fr": "Révision et exercices",
+    "status": "machine"
+  },
+  "6c490ffa2b31": {
+    "en": "# SQL: querying a hospital data warehouse",
+    "engine": "google",
+    "fr": "# SQL : interroger un entrepôt de données hospitalier",
+    "status": "machine"
+  },
+  "6c68df388a53": {
+    "en": "Back in Python: load the mask into `mask_img`, and check that it has **the same shape and the same affine** as the image (`np.allclose`). Then get its values as an array `mask` and print the distinct values (`np.unique`).",
+    "engine": "google",
+    "fr": "De retour en Python : chargez le masque dans `mask_img`, et vérifiez qu'il a **la même forme et la même affine** que l'image (`np.allclose`). Récupérez ensuite ses valeurs sous forme de tableau `mask` et imprimez les valeurs distinctes (`np.unique`).",
+    "status": "machine"
+  },
+  "6f001389a542": {
+    "en": "## 0. Downloading the data\n\nRun the cell below once: it downloads the three files (about 63 MB) into a `data` folder next to this notebook, and unzips the DICOM series. If a file is already there, it is not downloaded again.",
+    "engine": "google",
+    "fr": "## 0. Téléchargement des données\n\nExécutez une fois la cellule ci-dessous : elle télécharge les trois fichiers (environ 63 Mo) dans un dossier `data` à côté de ce notebook et décompresse la série DICOM. Si un fichier s'y trouve déjà, il n'est pas téléchargé à nouveau.",
+    "status": "machine"
+  },
+  "70dd42138e61": {
+    "en": "## In Python: the `re` module\n\n```python\nimport re\n\nnote = \"furosémide 40mg x1/j, paracétamol 1 g x3/j\"\npattern = r\"(\\d+(?:,\\d+)?)\\s?(mg|g|UI|mL)\\b\"\n\nre.findall(pattern, note)\n# [('40', 'mg'), ('1', 'g')]\n\nre.sub(r\"\\d+\", \"#\", note)\n# \"furosémide #mg x#/j, paracétamol # g x#/j\"\n```\n\n::: notes\n`search` finds the first match anywhere and returns a Match object (`.group()`,\n`.group(1)`, `.start()`), or None. `findall` returns every match: strings if the\npattern has no group, tuples if it has several. `finditer` gives the Match objects.\n`sub` replaces, and the replacement can use the groups (`\\1`, or a function).\n`fullmatch` is the one to validate a format: `search` would accept \"xxI10xx\".\nThe `r` prefix: without it, Python reads `\\b` as a backspace character before the regex\nengine ever sees it. Flags: `re.IGNORECASE`, and `re.VERBOSE` to write a long\npattern on several lines with comments.\n:::",
+    "engine": "google",
+    "fr": "## En Python : le module `re`\n\n```python\nimport re\n\nnote = \"furosémide 40mg x1/j, paracétamol 1 g x3/j\"\npattern = r\"(\\d+(?:,\\d+)?)\\s?(mg|g|UI|mL)\\b\"\n\nre.findall(pattern, note)\n# [('40', 'mg'), ('1', 'g')]\n\nre.sub(r\"\\d+\", \"#\", note)\n# \"furosémide #mg x#/j, paracétamol # g x#/j\"\n```\n\n::: notes\n`search` trouve la première correspondance n'importe où et renvoie un objet Match (`.group()`,\n`.group(1)`, `.start()`), ou None. `findall` renvoie chaque correspondance : des chaînes si le\nmotif n'a pas de groupe, des tuples s'il en a plusieurs. `finditer` donne les objets Match.\n`sub` remplace, et le remplacement peut utiliser les groupes (`\\1`, ou une fonction).\n`fullmatch` est celui qui valide un format : `search` accepterait \"xxI10xx\".\nLe préfixe `r` : sans lui, Python lit `\\b` comme un caractère de retour arrière avant même que le moteur\nd'expressions régulières ne le voie. Options (flags) : `re.IGNORECASE` et `re.VERBOSE` pour écrire un long\nmotif sur plusieurs lignes avec commentaires.\n:::",
+    "status": "machine"
+  },
+  "7158ff72291f": {
+    "en": "## Reading a pattern\n\n![](img/anatomy.png)\n\n::: notes\nRead a pattern left to right, piece by piece, as on the slide.\n`\\d+` one or more digits. `(,\\d+)?` an optional group, a comma followed by digits: the\n`?` applies to the whole group. `\\s?` an optional space, because people type `40mg` as\noften as `40 mg`. Then the unit, one among four.\nEach pair of parentheses is a group, and `findall` returns the groups: here three per\nmatch, `('1', '', 'g')`, the middle one being the decimal part. To get only the number\nand the unit, write the inner group `(?:,\\d+)`, a group that does not capture.\nOne more refinement for the exercises: `\\b` at the end, so that `g` does not match the\nstart of a word such as `gélule`.\n:::",
+    "engine": "google",
+    "fr": "## Lire un motif\n\n![](img/anatomy.png)\n\n::: notes\nLisez un motif de gauche à droite, élément par élément, comme sur la diapositive.\n`\\d+` un ou plusieurs chiffres. `(,\\d+)?` un groupe optionnel, une virgule suivie de chiffres : le\n`?` s'applique à l'ensemble du groupe. `\\s?` un espace facultatif, car les gens tapent `40mg` aussi\nsouvent que `40 mg`. Puis l'unité, une parmi quatre.\nChaque paire de parenthèses est un groupe, et `findall` renvoie les groupes : ici trois par\ncorrespondance, `('1', '', 'g')`, celui du milieu étant la partie décimale. Pour obtenir uniquement le nombre\net l'unité, écrivez le groupe intérieur `(?:,\\d+)`, un groupe qui ne capture pas.\nEncore un raffinement pour les exercices : `\\b` à la fin, pour que `g` ne corresponde pas au\ndébut d'un mot tel que `gélule`.\n:::",
+    "status": "machine"
+  },
+  "7188523c24ce": {
+    "en": "**Q14** · `pharma.sqlite`\n\nHow many prescription lines are for *Paracétamol* (the drug names are in `livret`)?",
+    "engine": "google",
+    "fr": "**Q14** · `pharma.sqlite`\n\nCombien y a-t-il de lignes de prescription pour le *Paracétamol* (les noms des médicaments sont en `livret`) ?",
+    "status": "machine"
+  },
+  "718b87fe9534": {
+    "en": "## 4. Looking at it in NiiVue\n\nIn the VS Code explorer, open `data/sub-013_angio.nii.gz` (a click is enough: NiiVue opens it like a code file).\n\n- Scroll to change the slice, right drag to change the contrast (the window).\n- `1`, `2`, `3`: axial, sagittal and coronal views; `4`: 3D render; `5`: all of them.\n- `Ctrl+Shift+H`: the header. Find the shape and the voxel size you printed above.\n\nQuestions: in the axial view, where is the front of the head? Why are the vessels bright, and the rest grey? Find the large arteries at the base of the brain (the circle of Willis).",
+    "engine": "google",
+    "fr": "## 4. Le regarder dans NiiVue\n\nDans l'explorateur VS Code, ouvrez `data/sub-013_angio.nii.gz` (un clic suffit : NiiVue l'ouvre comme un fichier de code).\n\n- Faites défiler pour changer la coupe, faites glisser vers la droite pour changer le contraste (la fenêtre).\n- `1`, `2`, `3` : vues axiales, sagittales et coronales ; `4` : rendu 3D ; `5` : tous.\n- `Ctrl+Shift+H` : l'en-tête. Trouvez la forme et la taille du voxel que vous avez imprimées ci-dessus.\n\nQuestions : en vue axiale, où se trouve le devant de la tête ? Pourquoi les vaisseaux sont-ils brillants et le reste gris ? Trouvez les grosses artères à la base du cerveau (le cercle de Willis).",
+    "status": "machine"
+  },
+  "73e5b0f9eee3": {
+    "en": "## 3. Joining tables of one file\n\nCodes in one table, labels in a reference table: `JOIN ... ON ...`.",
+    "engine": "google",
+    "fr": "## 3. Joindre des tables d'un fichier\n\nCodes dans une table, libellés dans une table de référence : `JOIN ... ON ...`.",
+    "status": "machine"
+  },
+  "75157e65b3e5": {
+    "en": "## Segmentation masks\n\n![](img/overlay.png)\n\n::: notes\nA segmentation is a second volume, with the same shape and the same affine as the\nimage, that holds 0 outside and 1 (or a label number) inside the structure. Here a\nradiologist marked the aneurysm of sub-013.\nBecause it is just an array of the same shape, everything is a numpy operation: the\nnumber of voxels is `mask.sum()`, the volume in mm3 is that count times the volume of\none voxel, the centre is the mean of the voxel coordinates.\nIn this dataset the mask is a sphere drawn around the aneurysm, not its exact\noutline: the volume we compute is the volume of that sphere. That is a property of\nthe annotation, worth knowing before you report a number.\n:::\n\n# 5. Looking at the images",
+    "engine": "google",
+    "fr": "## Masques de segmentation\n\n![](img/overlay.png)\n\n::: notes\nUne segmentation est un second volume, de même forme et de même affinité que le\nimage, qui contient 0 à l’extérieur et 1 (ou un numéro d’étiquette) à l’intérieur de la structure. Ici un\nLe radiologue a marqué l'anévrisme du sous-013.\nPuisqu'il s'agit simplement d'un tableau de même forme, tout est une opération numpy : le\nle nombre de voxels est `mask.sum()`, le volume en mm3 est celui multiplié par le volume de\nun voxel, le centre est la moyenne des coordonnées du voxel.\nDans cet ensemble de données, le masque est une sphère dessinée autour de l'anévrisme, et non sa forme exacte.\nschéma : le volume que nous calculons est le volume de cette sphère. C'est une propriété de\nl'annotation, à connaître avant de signaler un numéro.\n:::\n\n# 5. Regarder les images",
+    "status": "machine"
+  },
+  "767885394119": {
+    "en": "An ICD-10 code is a capital letter, two digits, and sometimes a dot followed by one digit: `I10`, `S72.0`.\nWrite a pattern for it, and find every code of `note` with `re.findall`.",
+    "engine": "google",
+    "fr": "Un code CIM-10 est une lettre majuscule, deux chiffres et parfois un point suivi d'un chiffre : `I10`, `S72.0`.\nÉcrivez un motif pour cela et trouvez chaque code de `note` avec `re.findall`.",
+    "status": "machine"
+  },
+  "7d3fa5dd69d3": {
+    "en": "## Three things make an image\n\n- **The array**: the intensities, `shape = (350, 448, 144)`\n- **The voxel size**: how big one voxel is, in mm (`0.47 x 0.47 x 0.70`)\n- **The orientation**: where the array sits in the patient (left or right, front or back, head or feet)\n\n::: notes\nThe whole lesson is about these three things and how each file format stores them.\nA PNG screenshot keeps only the array (and loses the intensities too, since it is 8\nbits). This is why we never exchange medical images as JPEG or PNG.\nThe orientation question is not academic: operating on the wrong side is a known,\ndocumented, never-event in surgery. Software that flips an image without saying so\ncontributes to it.\n:::\n\n# 2. DICOM, the hospital standard",
+    "engine": "google",
+    "fr": "## Trois choses font une image\n\n- **Le tableau** : les intensités, `shape = (350, 448, 144)`\n- **La taille du voxel** : quelle est la taille d'un voxel, en mm (`0.47 x 0.47 x 0.70`)\n- **L'orientation** : où se trouve le tableau dans le patient (gauche ou droite, avant ou arrière, tête ou pieds)\n\n::: notes\nToute la leçon porte sur ces trois éléments et sur la manière dont chaque format de fichier les stocke.\nUne capture d'écran PNG ne conserve que le tableau (et perd également les intensités, puisqu'il est en 8\nbits). C'est pourquoi nous n'échangeons jamais d'images médicales au format JPEG ou PNG.\nLa question de l'orientation n'est pas académique : opérer du mauvais côté est un événement connu,\ndocumenté, un « never event » en chirurgie. Un logiciel qui retourne une image sans le dire\ny contribue.\n:::\n\n# 2. DICOM, le standard hospitalier",
+    "status": "machine"
+  },
+  "7f69f481cbb4": {
+    "en": "## 10. The volume of the aneurysm\n\nCount the voxels of the aneurysm (`mask > 0`, then `.sum()`), compute the volume of one voxel in mm³ (the product of the three voxel sizes), and deduce the volume of the aneurysm in mm³.\nThen compute the diameter of a sphere of that volume ($V = \\frac{\\pi}{6} d^3$).",
+    "engine": "google",
+    "fr": "## 10. Le volume de l'anévrisme\n\nComptez les voxels de l'anévrisme (`mask > 0`, puis `.sum()`), calculez le volume d'un voxel en mm³ (le produit des trois tailles de voxels), et en déduisez le volume de l'anévrisme en mm³.\nCalculez ensuite le diamètre d'une sphère de ce volume ($V = \\frac{\\pi}{6} d^3$).",
+    "status": "machine"
+  },
+  "808d07be2faa": {
+    "en": "**Q12** · `bio.sqlite`\n\nIn `bio.sqlite`, how many lab results (`RESULTAT`) have no numeric value (`VALEUR`)?",
+    "engine": "google",
+    "fr": "**Q12** · `bio.sqlite`\n\nDans `bio.sqlite`, combien de résultats de laboratoire (`RESULTAT`) n'ont aucune valeur numérique (`VALEUR`) ?",
+    "status": "machine"
+  },
+  "817ef6739a2a": {
+    "en": "**Answer.** Empty: `PatientName`, `PatientBirthDate`, `PatientSex`, `PatientAge`, `ReferringPhysicianName`, `AccessionNumber` (and `InstitutionName` is absent).\nReplaced: `PatientID` is a pseudonym (`LIDC-IDRI-0001`), `StudyDate` is a fake date (`20000101`), and the `StudyInstanceUID` was regenerated (its prefix `1.3.6.1.4.1.14519` is the archive's, not the hospital's).\n`PatientIdentityRemoved = 'YES'` and `DeidentificationMethod` lists the codes of the DICOM de-identification options that were applied.",
+    "engine": "google",
+    "fr": "**Réponse.** Vide : `PatientName`, `PatientBirthDate`, `PatientSex`, `PatientAge`, `ReferringPhysicianName`, `AccessionNumber` (et `InstitutionName` est absent).\nRemplacé : `PatientID` est un pseudonyme (`LIDC-IDRI-0001`), `StudyDate` est une fausse date (`20000101`), et le `StudyInstanceUID` a été régénéré (son préfixe `1.3.6.1.4.1.14519` est celui des archives, pas celui de l'hôpital).\n`PatientIdentityRemoved = 'YES'` et `DeidentificationMethod` répertorient les codes des options de désidentification DICOM qui ont été appliquées.",
+    "status": "machine"
+  },
+  "845e07c19bb1": {
+    "en": "## HAVING, and the most frequent value\n\n```sql\n-- care units with more than 500 movements\nSELECT UF_CODE, count(*) AS n\nFROM T_MOUVEMENT\nGROUP BY UF_CODE\nHAVING count(*) > 500\nORDER BY n DESC;\n```\n\n\n`WHERE` filters rows before the groups, `HAVING` filters the groups.\n\n::: notes\nORDER BY can use the alias (`n`), because it runs after SELECT.\nThe \"most frequent value\" pattern is GROUP BY, ORDER BY count DESC, LIMIT 1. Ties\nare a trap: LIMIT 1 hides a second value with the same count. Look at the first few\nrows, not only the first one.\n:::\n\n# 4. Joining",
+    "engine": "google",
+    "fr": "## HAVING, et la valeur la plus fréquente\n\n```sql\n-- care units with more than 500 movements\nSELECT UF_CODE, count(*) AS n\nFROM T_MOUVEMENT\nGROUP BY UF_CODE\nHAVING count(*) > 500\nORDER BY n DESC;\n```\n\n\n`WHERE` filtre les lignes avant les groupes, `HAVING` filtre les groupes.\n\n::: notes\nORDER BY peut utiliser l'alias (`n`), car il s'exécute après SELECT.\nLe schéma de la « valeur la plus fréquente » : GROUP BY, ORDER BY count DESC, LIMIT 1.\nLes ex æquo sont un piège : LIMIT 1 cache une deuxième valeur avec le même compte.\nRegardez les premières lignes, pas seulement la première.\n:::\n\n# 4. Jointures",
+    "status": "machine"
+  },
+  "85567f2ea8fc": {
+    "en": "A NIR (the French social security number) is written `2 79 05 59 444 460 39`: the sex (1 or 2), the year and the month of birth, the department (two digits, or `2A`/`2B` for Corsica), the commune (3 digits), an order number (3 digits), and a two digit **key**.\n\n1. Write a pattern with named groups for the seven parts, and extract every NIR of the notes (`str.extractall`, since a note could have several). How many are there?\n2. The key is `97 - (n % 97)`, where `n` is the 13 digit number before the key, with `2A` replaced by `19` and `2B` by `18`. Write `nir_is_valid(row)`, and count the NIRs with a **wrong** key.",
+    "engine": "google",
+    "fr": "Un NIR (numéro de sécurité sociale français) s'écrit `2 79 05 59 444 460 39` : le sexe (1 ou 2), l'année et le mois de naissance, le département (deux chiffres, ou `2A`/`2B` pour la Corse), la commune (3 chiffres), un numéro d'ordre (3 chiffres), et une **clé** à deux chiffres.\n\n1. Écrivez un motif avec des groupes nommés pour les sept parties et extrayez chaque NIR des notes (`str.extractall`, puisqu'une note peut en avoir plusieurs). Combien y en a-t-il ?\n2. La clé est `97 - (n % 97)`, où `n` est le nombre à 13 chiffres avant la clé, `2A` étant remplacé par `19` et `2B` par `18`. Écrivez `nir_is_valid(row)` et comptez les NIR avec une **mauvaise** clé.",
+    "status": "machine"
+  },
+  "8756db8610a8": {
+    "en": "## Inside a DICOM file\n\n```default\nModality              'CT'\nPatientName           ''\nPatientID             'LIDC-IDRI-0001'\nSliceThickness        '2.500000'\nImagePositionPatient  [-166, -172, -208]\nPixelSpacing          [0.703, 0.703]\nRescaleIntercept      '-1024'\nPixelData             524288 values\n```\n\nA header of tags (89 in this file), then the pixels of **one** slice.\n\n::: notes\nA few tags of the CT we use in the notebook. Each tag has a number, (group, element),\nfor example (0010,0010) for PatientName, a keyword, a type (the VR: CS code string,\nPN person name, DS decimal string...) and a value; pydicom prints all four, the slide\nkeeps the keyword and the value (positions rounded to the mm).\nThings to point out. PatientName is empty: this CT comes from a public research\narchive and was de-identified. In a hospital file, this line has the real name,\nand so do the birth date, the referring physician, sometimes the institution.\nImagePositionPatient is the position of this slice in mm: that is the orientation\ninformation. PixelSpacing is the voxel size in the plane, SliceThickness the third.\nRescaleIntercept: the stored integers are not Hounsfield units yet, you must apply\nslope and intercept.\n:::",
+    "engine": "google",
+    "fr": "## Dans un fichier DICOM\n\n```default\nModality              'CT'\nPatientName           ''\nPatientID             'LIDC-IDRI-0001'\nSliceThickness        '2.500000'\nImagePositionPatient  [-166, -172, -208]\nPixelSpacing          [0.703, 0.703]\nRescaleIntercept      '-1024'\nPixelData             524288 values\n```\n\nUn en-tête de balises (89 dans ce fichier), puis les pixels d'**une** coupe.\n\n::: notes\nQuelques balises du CT que nous utilisons dans le notebook. Chaque balise possède un numéro, (groupe, élément),\npar exemple (0010,0010) pour PatientName, un mot clé, un type (la chaîne de code VR : CS,\nNom de la personne PN, chaîne décimale DS...) et une valeur ; pydicom imprime les quatre, la diapositive\nconserve le mot clé et la valeur (positions arrondies au mm).\nChoses à signaler. PatientName est vide : ce CT est issu d'une recherche publique\narchives et a été anonymisé. Dans un dossier d'hôpital, cette ligne porte le vrai nom,\ntout comme la date de naissance, le médecin référent, parfois l'établissement.\nImagePositionPatient est la position de cette coupe en mm : c'est l'orientation\ninformations. PixelSpacing est la taille du voxel dans le plan, SliceThickness la troisième.\nRescaleIntercept : les entiers stockés ne sont pas encore des unités Hounsfield, vous devez postuler\npente et interception.\n:::",
+    "status": "machine"
+  },
+  "8d1d4e234478": {
+    "en": "## Windowing\n\n![](img/windowing.png)\n\n::: notes\nCT intensities are Hounsfield units: air -1000, fat about -100, water 0, soft tissue\n20 to 80, bone 400 and more. They range over 3000 values; a screen shows 256 greys.\nA window chooses which range of HU is mapped to black...white: everything below the\nwindow is black, everything above is white. It is written as a level (the centre)\nand a width.\nThe same slice, four windows: the lung window shows the parenchyma, the soft tissue\nwindow the heart and vessels, the bone window the spine and ribs. The \"no window\"\nversion is useless, mostly because of the -2048 padding around the circular field\nof view.\nMRI has no such unit: its intensities are relative, and the window is chosen by\nlooking at the histogram. That is what we do in the notebook on the angiography.\n:::",
+    "engine": "google",
+    "fr": "## Fenêtrage\n\n![](img/windowing.png)\n\n::: notes\nLes intensités CT sont des unités Hounsfield : air -1 000, graisse environ -100, eau 0, tissus mous.\n20 à 80, os 400 et plus. Ils s'étendent sur 3 000 valeurs ; un écran affiche 256 gris.\nUne fenêtre choisit quelle plage de HU est mappée en noir...blanc : tout ce qui se trouve en dessous du\nla fenêtre est noire, tout ce qui est au-dessus est blanc. Il s'écrit comme un niveau (le centre)\net une largeur.\nLa même coupe, quatre fenêtres : la fenêtre pulmonaire montre le parenchyme, les tissus mous\nfenêtre sur le cœur et les vaisseaux, l'os sur la colonne vertébrale et les côtes. Le « pas de fenêtre »\nla version est inutile, principalement à cause du remplissage -2048 autour du champ circulaire\nde vue.\nL'IRM n'a pas une telle unité : ses intensités sont relatives et la fenêtre est choisie par\nen regardant l'histogramme. C'est ce que nous faisons dans le notebook sur l'angiographie.\n:::",
+    "status": "machine"
+  },
+  "8e2d2e50345f": {
+    "en": "Is the result really anonymous? Think of what is left: the diagnosis, the weight, the blood pressure, the drug... and the `patient_id` column.",
+    "engine": "google",
+    "fr": "Le résultat est-il vraiment anonyme ? Pensez à ce qui reste : le diagnostic, le poids, la tension artérielle, le médicament... et la colonne `patient_id`.",
+    "status": "machine"
+  },
+  "909552b8fb50": {
+    "en": "## 2. Aggregating\n\n`count(DISTINCT ...)`, `GROUP BY`, `HAVING`, and subqueries in `FROM`.",
+    "engine": "google",
+    "fr": "## 2. Agrégation\n\n`count(DISTINCT ...)`, `GROUP BY`, `HAVING` et sous-requêtes dans `FROM`.",
+    "status": "machine"
+  },
+  "93c4bce93855": {
+    "en": "## 11. The centre of the aneurysm, in voxels then in mm\n\n`np.argwhere(mask > 0)` gives the `(i, j, k)` coordinates of every voxel of the aneurysm, one row per voxel. Their mean (`.mean(axis=0)`) is the centre, in voxels.",
+    "engine": "google",
+    "fr": "## 11. Le centre de l'anévrisme, en voxels puis en mm\n\n`np.argwhere(mask > 0)` donne les coordonnées `(i, j, k)` de chaque voxel de l'anévrisme, une ligne par voxel. Leur moyenne (`.mean(axis=0)`) est le centre, en voxels.",
+    "status": "machine"
+  },
+  "9503633bed9d": {
+    "en": "**Answer:** 585",
+    "engine": "google",
+    "fr": "**Réponse :** 585",
+    "status": "machine"
+  },
+  "97cdf896bcbd": {
+    "en": "A dose is a number (maybe with a decimal comma, `0,5`), an optional space, and a unit among `mg`, `g`, `UI`, `mL`.\nWrite the pattern with two groups (the number, the unit) and find the doses of `note`. Why is `\\b` useful at the end?",
+    "engine": "google",
+    "fr": "Une dose est un nombre (peut-être avec une virgule décimale, `0,5`), un espace facultatif et une unité parmi `mg`, `g`, `UI`, `mL`.\nÉcrivez la régularité avec deux groupes (le nombre, l'unité) et trouvez les doses de `note`. Pourquoi `\\b` est-il utile à la fin ?",
+    "status": "machine"
+  },
+  "999c660b99ca": {
+    "en": "**Q13** · `pmsi.sqlite`\n\nHow many rows of `rum` have a main diagnosis whose label (`nomen_cim10.lib_cim10`) contains the word *Grippe*?",
+    "engine": "google",
+    "fr": "**Q13** · `pmsi.sqlite`\n\nCombien de lignes de `rum` ont un diagnostic principal dont le libellé (`nomen_cim10.lib_cim10`) contient le mot *Grippe* ?",
+    "status": "machine"
+  },
+  "9b61528915e1": {
+    "en": "**Answer.** 753 voxels of 0.1538 mm³, so about **115.8 mm³**, a sphere of about 6 mm in diameter. The mask of this dataset is a sphere drawn around the aneurysm, not its exact outline: this is the volume of that sphere, a little larger than the aneurysm itself.",
+    "engine": "google",
+    "fr": "**Réponse.** 753 voxels de 0,1538 mm³, soit environ **115,8 mm³**, une sphère d'environ 6 mm de diamètre. Le masque de cet ensemble de données est une sphère dessinée autour de l'anévrisme, et non son contour exact : c'est le volume de cette sphère, un peu plus grand que l'anévrisme lui-même.",
+    "status": "machine"
+  },
+  "9fffed4494dc": {
+    "en": "Searching free text",
+    "engine": "google",
+    "fr": "Recherche de texte libre",
+    "status": "machine"
+  },
+  "a1708129db95": {
+    "en": "Run the cell below: it checks that the seven files are in `data/` (and downloads them from the course repository if they are not), then prints the `ATTACH` lines to paste in DBeaver, with the full paths of **your** files.",
+    "engine": "google",
+    "fr": "Exécutez la cellule ci-dessous : elle vérifie que les sept fichiers sont en `data/` (et les télécharge depuis le référentiel du cours s'ils ne le sont pas), puis imprime les lignes `ATTACH` à coller dans DBeaver, avec les chemins complets de **vos** fichiers.",
+    "status": "machine"
+  },
+  "a2653431b9cf": {
+    "en": "Read the first file with `pydicom.dcmread` into `ds`, and display it (just write `ds` on the last line of the cell).\nScroll through the tags: each line is a `(group, element)` number, a name, a type and a value.",
+    "engine": "google",
+    "fr": "Lisez le premier fichier avec `pydicom.dcmread` dans `ds`, et affichez-le (écrivez simplement `ds` sur la dernière ligne de la cellule).\nFaites défiler les balises : chaque ligne est un `(group, element)` nombre, un nom, un type et une valeur.",
+    "status": "machine"
+  },
+  "a269c3a9db9a": {
+    "en": "Querying a hospital data warehouse",
+    "engine": "google",
+    "fr": "Interroger un entrepôt de données hospitalier",
+    "status": "machine"
+  },
+  "a401859199b9": {
+    "en": "**Q15** · `pharma.sqlite`\n\nHow many **distinct patients** received *Énoxaparine*?",
+    "engine": "google",
+    "fr": "**Q15** · `pharma.sqlite`\n\nCombien de **patients distincts** ont reçu *Énoxaparine* ?",
+    "status": "machine"
+  },
+  "a6459ee9f6cf": {
+    "en": "**Q6** · `pharma.sqlite`\n\nIn `pharma.sqlite`, how many prescription lines (`prescription_ligne`) have a dose in `mg`?",
+    "engine": "google",
+    "fr": "**Q6** · `pharma.sqlite`\n\nEn `pharma.sqlite`, combien de lignes de prescription (`prescription_ligne`) ont une dose en `mg` ?",
+    "status": "machine"
+  },
+  "a95b31bb1540": {
+    "en": "## 7. Applying a window\n\nA window maps the range `[level - width/2, level + width/2]` to black...white: below is black, above is white.\nWrite a function `window(x, level, width)` that returns `x` clipped to that range (`np.clip`) and rescaled to `[0, 1]`.\nApply it to the axial slice with `level=150, width=300`, then with a window of your choice that shows only the vessels, and plot both side by side (`plt.subplots(1, 2)`).",
+    "engine": "google",
+    "fr": "## 7. Appliquer une fenêtre\n\nUne fenêtre mappe la plage `[level - width/2, level + width/2]` en noir...blanc : le dessous est noir, le dessus est blanc.\nÉcrivez une fonction `window(x, level, width)` qui renvoie `x` coupé à cette plage (`np.clip`) et redimensionné à `[0, 1]`.\nAppliquez-le sur la coupe axiale avec `level=150, width=300`, puis avec une fenêtre de votre choix qui montre uniquement les vaisseaux, et tracez les deux côte à côte (`plt.subplots(1, 2)`).",
+    "status": "machine"
+  },
+  "a9e20a55b40a": {
+    "en": "## Bonus: a word typed twice\n\nA **backreference** `\\1` matches the same text as the first group did. Find the notes where a word is typed twice in a row (`le le`, `prévue prévue`), and print the doubled word.",
+    "engine": "google",
+    "fr": "## Bonus : un mot tapé deux fois\n\nUne **référence arrière** `\\1` correspond au même texte que le premier groupe. Recherchez les notes où un mot est tapé deux fois de suite (`le le`, `prévue prévue`) et imprimez le mot doublé.",
+    "status": "machine"
+  },
+  "ab97c5ff8d7a": {
+    "en": "## 2. From DICOM to NIfTI with dcm2niix\n\n`dcm2niix` is the standard converter: it reads a folder, groups the files by series, sorts the slices, and writes one NIfTI file per series, plus a JSON file with the acquisition parameters.\nThe `dcm2niix` Python package ships the program; `dcm2niix.main([...])` runs it with the same arguments as on the command line.\n\nRun the cell below. The options: `-z y` compresses (`.nii.gz`), `-f %i_%m` names the file after the patient ID and the manufacturer, `-o` is the output folder. Read what it prints.",
+    "engine": "google",
+    "fr": "## 2. De DICOM à NIfTI avec dcm2niix\n\n`dcm2niix` est le convertisseur standard : il lit un dossier, regroupe les fichiers par séries, trie les coupes, et écrit un fichier NIfTI par série, plus un fichier JSON avec les paramètres d'acquisition.\nLe package Python `dcm2niix` contient le programme ; `dcm2niix.main([...])` l'exécute avec les mêmes arguments que sur la ligne de commande.\n\nExécutez la cellule ci-dessous. Les options : `-z y` compresse (`.nii.gz`), `-f %i_%m` nomme le fichier d'après l'ID du patient et le fabricant, `-o` est le dossier de sortie. Lisez ce qu'il imprime.",
+    "status": "machine"
+  },
+  "ad46abbcef94": {
+    "en": "## NiiVue, inside VS Code\n\n![](img/niivue.png)\n\n::: notes\nScreenshot: the NiiVue extension documentation (niivue-vscode, BSD 2-Clause licence).\nInstall: Extensions (`Ctrl+Shift+X`), search NiiVue, install. Open a `.nii.gz` from the\nexplorer: it opens like a code file. `Ctrl+L` adds an overlay (the mask on top of the\nimage). `1` axial, `2` sagittal, `3` coronal, `4` 3D render, `5` all of them. Right\nmouse drag: windowing; scroll: change slice. `Ctrl+Shift+H`: the header.\nNiiVue is a web viewer (WebGL), packaged as a VS Code extension, so it works in the\nsame window as the notebook, and also through SSH on a remote server.\nIt reads NIfTI, NRRD and many other formats, and DICOM too. For the exercises: open\nthe angiography, press 4 for the 3D render, then add the mask with Ctrl+L and pick a\nred colormap for it.\n:::",
+    "engine": "google",
+    "fr": "## NiiVue, dans VS Code\n\n![](img/niivue.png)\n\n::: notes\nCapture d'écran : la documentation de l'extension NiiVue (niivue-vscode, licence BSD 2-Clause).\nInstaller : Extensions (`Ctrl+Shift+X`), rechercher NiiVue, installer. Ouvrez un `.nii.gz` depuis\nl'explorateur : il s'ouvre comme un fichier de code. `Ctrl+L` ajoute une superposition (le masque au-dessus de\nl'image). `1` axial, `2` sagittal, `3` coronal, `4` rendu 3D, `5` tous. Glisser\navec le bouton droit : fenêtrage ; scroll : changer de coupe. `Ctrl+Shift+H` : l'en-tête.\nNiiVue est une visionneuse Web (WebGL), présentée sous forme d'extension VS Code, elle fonctionne donc dans la\nmême fenêtre que le notebook, et également via SSH sur un serveur distant.\nIl lit NIfTI, NRRD et bien d'autres formats, ainsi que DICOM. Pour les exercices : ouvrez\nl'angiographie, appuyez sur 4 pour le rendu 3D, puis ajoutez le masque avec Ctrl+L et choisissez une\npalette de couleurs rouge pour lui.\n:::",
+    "status": "machine"
+  },
+  "ae67fc8dbdd4": {
+    "en": "## 1. One table\n\nEach question uses one table of one file. Look at the table in DBeaver first (double click, then the *Data* tab).",
+    "engine": "google",
+    "fr": "## 1. Une table\n\nChaque question utilise une table d'un fichier. Regardez d'abord la table dans DBeaver (double-cliquez, puis sur l'onglet *Données*).",
+    "status": "machine"
+  },
+  "afcc3f352969": {
+    "en": "## Tables, rows, keys\n\n![](img/keys.png)\n\n::: notes\nA table has columns with a type, and rows. A primary key identifies one row: one\npatient has one `PAT_ID`. A foreign key points to a row of another table: each stay\nhas the `PAT_ID` of its patient, each movement the `SEJ_NUM` of its stay.\nOne patient, many stays; one stay, many movements (the units the patient went\nthrough). This is how all the files are built, and joins follow these arrows.\nNote the NULL: an unknown sex is not 'U' or '', it is the absence of a value.\n:::",
+    "engine": "google",
+    "fr": "## Tables, lignes, clés\n\n![](img/keys.png)\n\n::: notes\nUne table a des colonnes, chacune avec un type, et des lignes. Une clé primaire\nidentifie une ligne : un patient a un seul `PAT_ID`. Une clé étrangère pointe vers une\nligne d'une autre table : chaque séjour porte le `PAT_ID` de son patient, chaque\nmouvement le `SEJ_NUM` de son séjour.\nUn patient, plusieurs séjours ; un séjour, plusieurs mouvements (les unités par\nlesquelles le patient est passé). Tous les fichiers sont construits ainsi, et les\njointures suivent ces flèches.\nRemarquez le NULL : un sexe inconnu n'est ni 'U' ni '', c'est l'absence de valeur.\n:::",
+    "status": "machine"
+  },
+  "b06ef214ad6f": {
+    "en": "## Several tables, linked by keys\n\n![](img/split_tables.png)\n\n::: notes\nThe fix: one table per kind of thing, patients, stays, units, and each fact written in\nexactly one place. A stay no longer copies the name and birth date of its patient: it\nkeeps only `PAT_ID`, a reference to the row of the patient. Same for the unit, with\n`UF_CODE`.\nCorrect MARTIN's birth date once, in `T_PATIENT`, and all his stays see the correction,\nbecause they only point to him. The tables are smaller, and a contradiction cannot\nhappen any more.\nThe price: to see a stay with the name of its patient, you have to put the tables back\ntogether. That is exactly what a JOIN does, and why half of SQL is about joins.\nThis design rule has a name, normalisation: split the data so that every fact is\nstored once. Hospital software and data warehouses are all built this way.\n:::",
+    "engine": "google",
+    "fr": "## Plusieurs tables, liées par des clés\n\n![](img/split_tables.png)\n\n::: notes\nLa solution : une table par type d'objet (patients, séjours, unités), et chaque fait écrit\nà un seul endroit. Un séjour ne recopie plus le nom et la date de naissance de son\npatient : il garde seulement `PAT_ID`, une référence vers la ligne du patient. De même\npour l'unité, avec `UF_CODE`.\nCorrigez une fois la date de naissance de MARTIN, dans `T_PATIENT`, et tous ses séjours\nvoient la correction, puisqu'ils ne font que pointer vers lui. Les tables sont plus\npetites, et une contradiction ne peut plus se produire.\nLe prix à payer : pour voir un séjour avec le nom de son patient, il faut rassembler les\ntables. C'est exactement ce que fait un JOIN, et c'est pourquoi la moitié de SQL parle de\njointures.\nCette règle de conception a un nom, la normalisation : découper les données pour que\nchaque fait soit stocké une seule fois. Les logiciels hospitaliers et les entrepôts de\ndonnées sont tous construits ainsi.\n:::\n",
+    "status": "machine"
+  },
+  "b0e22569e123": {
+    "en": "**Answer:** 2687",
+    "engine": "google",
+    "fr": "**Réponse :** 2687",
+    "status": "machine"
+  },
+  "b10e65209f56": {
+    "en": "**Answer:** 26",
+    "engine": "google",
+    "fr": "**Réponse :** 26",
+    "status": "machine"
+  },
+  "b1238a9a7892": {
+    "en": "DICOM and NIfTI",
+    "engine": "google",
+    "fr": "DICOM et NIfTI",
+    "status": "machine"
+  },
+  "b2f9410e5061": {
+    "en": "Now on the whole column: `notes[\"text\"].str.findall(ICD)` gives one list per note.\nHow many codes are there in all the notes, and which are the three most frequent (`Counter`, then `.most_common(3)`)?",
+    "engine": "google",
+    "fr": "Maintenant sur toute la colonne : `notes[\"text\"].str.findall(ICD)` donne une liste par note.\nCombien de codes y a-t-il dans toutes les notes, et quels sont les trois les plus fréquents (`Counter`, puis `.most_common(3)`) ?",
+    "status": "machine"
+  },
+  "b50deea0b58b": {
+    "en": "Does `note` mention a fracture? Use `re.search`, and print the result: a `Match` object, or `None`.\nThen search for `FRACTURE` in capitals: what happens? Fix it with the `re.IGNORECASE` flag.",
+    "engine": "google",
+    "fr": "Le `note` mentionne-t-il une fracture ? Utilisez `re.search` et imprimez le résultat : un objet `Match`, ou `None`.\nRecherchez ensuite `FRACTURE` en majuscules : que se passe-t-il ? Corrigez-le avec le drapeau `re.IGNORECASE`.",
+    "status": "machine"
+  },
+  "b5234777c380": {
+    "en": "**Q20** · `gam.sqlite`\n\nHow many distinct patients had influenza as a main diagnosis (`dp` starting with `J10`) and received oseltamivir (ATC code `J05AH02`) **during the same stay**?",
+    "engine": "google",
+    "fr": "**Q20** · `gam.sqlite`\n\nCombien de patients distincts avaient la grippe comme diagnostic principal (`dp` commençant par `J10`) et ont reçu de l'oseltamivir (code ATC `J05AH02`) **au cours du même séjour** ?",
+    "status": "machine"
+  },
+  "b60b3f96ed9c": {
+    "en": "**Q19** · `gam.sqlite`\n\nCode `O80.0` is a delivery. How many rows of `pmsi.rum` with main diagnosis `O80.0` belong to a patient whose sex in `T_PATIENT` is **not** `'F'`? Careful with the NULLs.",
+    "engine": "google",
+    "fr": "**Q19** · `gam.sqlite`\n\nLe code `O80.0` est une livraison. Combien de lignes de `pmsi.rum` avec le diagnostic principal `O80.0` appartiennent à un patient dont le sexe en `T_PATIENT` n'est **pas** `'F'` ? Attention aux NULL.",
+    "status": "machine"
+  },
+  "b70f8b4f5359": {
+    "en": "**Answer.** No: it is pseudonymized. The direct identifiers are gone, but a rare diagnosis combined with an age, a weight and a date of admission (even removed from the text, it is often in other columns) can be enough to find the person again, and `patient_id` links every note of the same patient. Under the GDPR, pseudonymized data is still personal data.",
+    "engine": "google",
+    "fr": "**Réponse.** Non : il est pseudonymisé. Les identifiants directs ont disparu, mais un diagnostic rare combiné à un âge, un poids et une date d'admission (même retiré du texte, il est souvent dans d'autres colonnes) peut suffire à retrouver la personne, et `patient_id` relie chaque note d'un même patient. Selon le RGPD, les données pseudonymisées restent des données personnelles.",
+    "status": "machine"
+  },
+  "b877aee7e4e4": {
+    "en": "The work happens in **DBeaver**; this notebook is where you hand it in.\n\nFor each question, find the answer with a query in DBeaver, then fill the two cells below the question:\n\n- the **Answer** cell (Markdown): the number, after **Answer:** (for example `479`, or `6.2` when the question asks for decimals)\n- the **SQL** cell below it: the query that gives it, copied from DBeaver (keep the `ATTACH` lines if you used some)\n\nThe SQL cells do not run in the notebook: DBeaver runs the queries.\n\nThe data: a synthetic hospital data warehouse, seven SQLite files in `data/`, one per hospital program (admissions, coding, laboratory, pharmacy, radiology, documents, pathology). No row describes a real person.",
+    "engine": "google",
+    "fr": "Le travail se fait dans **DBeaver** ; ce notebook sert à le rendre.\n\nPour chaque question, trouvez la réponse avec une requête dans DBeaver, puis remplissez les deux cellules sous la question :\n\n- la cellule **Réponse** (Markdown) : le nombre, après **Réponse :** (par exemple `479`, ou `6.2` quand la question demande des décimales)\n- la cellule **SQL** en dessous : la requête qui le donne, copiée depuis DBeaver (gardez les lignes `ATTACH` si vous en avez utilisé)\n\nLes cellules SQL ne s'exécutent pas dans le notebook : c'est DBeaver qui exécute les requêtes.\n\nLes données : un entrepôt de données hospitalier synthétique, sept fichiers SQLite dans `data/`, un par logiciel de l'hôpital (admissions, codage, laboratoire, pharmacie, radiologie, documents, anatomopathologie). Aucune ligne ne décrit une personne réelle.",
+    "status": "machine"
+  },
+  "bff81fb503ba": {
+    "en": "Now plot the coronal slice in the middle (`vol[:, j, :]`). The voxels are 0.47 mm wide but 0.7 mm thick: pass `aspect=` to `imshow` (the ratio of the two voxel sizes) so that the head is not squashed.",
+    "engine": "google",
+    "fr": "Tracez maintenant la coupe coronale au milieu (`vol[:, j, :]`). Les voxels font 0,47 mm de large mais 0,7 mm d'épaisseur : passez `aspect=` à `imshow` (le rapport des deux tailles de voxels) pour que la tête ne soit pas écrasée.",
+    "status": "machine"
+  },
+  "c2154558c5ac": {
+    "en": "## 3. Loading a NIfTI with nibabel\n\nFrom now on we work on the brain angiography. Load `data/sub-013_angio.nii.gz` with `nib.load` into `img`, and print:\n\n- its shape (`img.shape`) and the type of its values (`img.get_data_dtype()`)\n- its voxel size, in mm (`img.header.get_zooms()`)\n- its affine (`img.affine`), and its orientation (`nib.aff2axcodes(img.affine)`)\n\nWhat is the size of the volume in mm, along each axis?",
+    "engine": "google",
+    "fr": "## 3. Charger un NIfTI avec nibabel\n\nDésormais nous travaillons sur l'angiographie cérébrale. Chargez `data/sub-013_angio.nii.gz` avec `nib.load` dans `img` et imprimez :\n\n- sa forme (`img.shape`) et le type de ses valeurs (`img.get_data_dtype()`)\n- sa taille de voxel, en mm (`img.header.get_zooms()`)\n- son affine (`img.affine`), et son orientation (`nib.aff2axcodes(img.affine)`)\n\nQuelle est la taille du volume en mm, le long de chaque axe ?",
+    "status": "machine"
+  },
+  "c42481d77141": {
+    "en": "## One file instead of a folder\n\n![](img/dicom_vs_nifti.png)\n\n::: notes\nNIfTI (Neuroimaging Informatics Technology Initiative, 2004) was designed by the\nneuroimaging community for analysis, not for the hospital. One file, `.nii` or\ncompressed `.nii.gz`, with a 348 byte header followed by the whole array.\nWhat the header keeps: the shape, the data type, the voxel size, and the affine\n(next slide). What it drops: almost everything else, including who the patient is.\nThat is convenient for research and for sharing, and it is why datasets like the one\nwe use (OpenNeuro, the Medical Segmentation Decathlon, BraTS) are distributed in NIfTI.\ndcm2niix (by Chris Rorden, who also wrote NiiVue) is the standard converter: it reads\na DICOM folder, sorts the slices, and writes one NIfTI per series, with a JSON\nsidecar holding the useful acquisition parameters.\n:::",
+    "engine": "google",
+    "fr": "## Un fichier au lieu d'un dossier\n\n![](img/dicom_vs_nifti.png)\n\n::: notes\nNIfTI (Neuroimaging Informatics Technology Initiative, 2004) a été conçu par le\ncommunauté de neuroimagerie pour l'analyse, pas pour l'hôpital. Un fichier, `.nii` ou\ncompressé `.nii.gz`, avec un en-tête de 348 octets suivi de l'ensemble du tableau.\nCe que l'en-tête conserve : la forme, le type de données, la taille du voxel et l'affine\n(diapositive suivante). Ce que cela laisse tomber : presque tout le reste, y compris l’identité du patient.\nC'est pratique pour la recherche et le partage, et c'est pourquoi des ensembles de données comme celui-ci\nque nous utilisons (OpenNeuro, le Medical Segmentation Decathlon, BraTS) sont distribués dans NIfTI.\ndcm2niix (de Chris Rorden, qui a également écrit NiiVue) est le convertisseur standard : il lit\nun dossier DICOM, trie les coupes et écrit un NIfTI par série, avec un JSON\nside-car contenant les paramètres d’acquisition utiles.\n:::",
+    "status": "machine"
+  },
+  "c44eb3bb64ee": {
+    "en": "## 5. Pseudonymizing a note",
+    "engine": "google",
+    "fr": "## 5. Pseudonymiser une note",
+    "status": "machine"
+  },
+  "c4da5895b365": {
+    "en": "## Opening the warehouse in DBeaver\n\n1. Install **DBeaver Community** (dbeaver.io), free and open source\n2. *Database*, *New Database Connection*, **SQLite**, then choose `sql/data/gam.sqlite` (accept the driver download)\n3. Open an SQL editor on the connection (`Ctrl+]`)\n4. Run the statement under the cursor: `Ctrl+Enter`; the whole script: `Alt+X`\n\n::: notes\nDBeaver is a database client: it connects to almost any database (SQLite, PostgreSQL,\nOracle, DuckDB...), shows the tables, and runs queries. The same skills transfer to\nthe client of any hospital.\nEncourage students to open a few tables (double click, then the *Data* tab) before any\nquery: looking at ten rows answers half the questions about formats.\n:::\n\n\n# 2. Reading a table",
+    "engine": "google",
+    "fr": "## Ouverture de l'entrepôt dans DBeaver\n\n1. Installez **DBeaver Community** (dbeaver.io), gratuit et open source\n2. *Base de données*, *Nouvelle connexion à la base de données*, **SQLite**, puis choisissez `sql/data/gam.sqlite` (acceptez le téléchargement du pilote)\n3. Ouvrez un éditeur SQL sur la connexion (`Ctrl+]`)\n4. Exécutez l'instruction sous le curseur : `Ctrl+Enter` ; le script entier : `Alt+X`\n\n::: notes\nDBeaver est un client de bases de données : il se connecte à presque toutes (SQLite,\nPostgreSQL, Oracle, DuckDB...), montre les tables et exécute des requêtes. Ce qu'on y\napprend sert avec le client de n'importe quel hôpital.\nEncouragez les étudiants à ouvrir quelques tables (double clic, puis l'onglet *Données*)\navant toute requête : regarder dix lignes répond à la moitié des questions de format.\n:::\n\n\n# 2. Lire une table",
+    "status": "machine"
+  },
+  "c5771b0a3747": {
+    "en": "**Answer:** 1308",
+    "engine": "google",
+    "fr": "**Réponse :** 1308",
+    "status": "machine"
+  },
+  "c7b7d61f0cf0": {
+    "en": "## The affine: from voxels to millimetres\n\n![](img/affine.png)\n\n::: notes\nThe affine is a 4 x 4 matrix that turns a voxel index (i, j, k) into a position\n(x, y, z) in millimetres in the scanner, the patient's coordinate system.\nHere it is almost diagonal: the diagonal is the voxel size, the last column the\nposition of the first voxel. When the head is tilted in the scanner, the 3 x 3 block\nalso holds a rotation.\nnibabel gives it as `img.affine`, and `nibabel.affines.apply_affine(affine, ijk)`\napplies it. The last exercise of the notebook uses it to locate the aneurysm in mm.\nConvention: nibabel works in RAS+ (x towards the Right, y towards the Anterior, z\ntowards the Superior). DICOM uses LPS+, so a converter flips two signs. This is a\nclassic source of left/right bugs.\n:::\n\n# 4. Intensities",
+    "engine": "google",
+    "fr": "## L'affine : des voxels aux millimètres\n\n![](img/affine.png)\n\n::: notes\nL'affine est une matrice 4 x 4 qui transforme un indice de voxel (i, j, k) en une position\n(x, y, z) en millimètres dans le scanner, le système de coordonnées du patient.\nIci c'est presque en diagonale : la diagonale est la taille du voxel, la dernière colonne la\nposition du premier voxel. Lorsque la tête est inclinée dans le scanner, le bloc 3 x 3\neffectue également une rotation.\nnibabel le donne comme `img.affine` et `nibabel.affines.apply_affine(affine, ijk)`\nl'applique. Le dernier exercice du cahier l'utilise pour localiser l'anévrisme en mm.\nConvention : nibabel fonctionne en RAS+ (x vers la Droite, y vers l'Antérieur, z\nvers le Supérieur). DICOM utilise LPS+, donc un convertisseur inverse deux signes. C'est un\nsource classique de bugs gauche/droite.\n:::\n\n# 4. Intensités",
+    "status": "machine"
+  },
+  "c84b0b03f4c7": {
+    "en": "**Q4** · `gam.sqlite`\n\nHow many patients were born in 1950? `PAT_DNAISS` is text, written `dd/mm/yyyy`.",
+    "engine": "google",
+    "fr": "**Q4** · `gam.sqlite`\n\nCombien de patients sont nés en 1950 ? `PAT_DNAISS` est un texte écrit `dd/mm/yyyy`.",
+    "status": "machine"
+  },
+  "c8d96abff4b9": {
+    "en": "**Answer:** 1121",
+    "engine": "google",
+    "fr": "**Réponse :** 1121",
+    "status": "machine"
+  },
+  "ca419bd25411": {
+    "en": "**Answer:** 1022",
+    "engine": "google",
+    "fr": "**Réponse :** 1022",
+    "status": "machine"
+  },
+  "cb5fa4420657": {
+    "en": "## 4. Validating: the NIR",
+    "engine": "google",
+    "fr": "## 4. Valider : le NIR",
+    "status": "machine"
+  },
+  "cbca0e2df2a8": {
+    "en": "**Answer:** 10017",
+    "engine": "google",
+    "fr": "**Réponse :** 10017",
+    "status": "machine"
+  },
+  "cd77289ffc5c": {
+    "en": "The affine turns voxel coordinates into millimetres, in the scanner's coordinate system (x towards the patient's right, y towards the front, z towards the top).\nCompute the centre in mm with `nib.affines.apply_affine(img.affine, centre_ijk)`. Then do the same computation by hand, with the matrix: `img.affine @ [i, j, k, 1]`.",
+    "engine": "google",
+    "fr": "L'affine transforme les coordonnées du voxel en millimètres, dans le système de coordonnées du scanner (x vers la droite du patient, y vers l'avant, z vers le haut).\nCalculez le centre en mm avec `nib.affines.apply_affine(img.affine, centre_ijk)`. Faites ensuite le même calcul à la main, avec la matrice : `img.affine @ [i, j, k, 1]`.",
+    "status": "machine"
+  },
+  "cdda152b5abe": {
+    "en": "Does the projection from above (`axis=2`) show the circle of Willis? Try it.",
+    "engine": "google",
+    "fr": "La projection d'en haut (`axis=2`) montre-t-elle le cercle de Willis ? Essayez-le.",
+    "status": "machine"
+  },
+  "ce674f7ed5e8": {
+    "en": "## INNER JOIN and FULL OUTER JOIN\n\n![](img/joins_inner_full.png)\n\n::: notes\nA join puts side by side the rows of two tables that satisfy the ON condition,\nusually a foreign key equal to a primary key.\nThe example has two strays: patient 00000001 has no stay, and stay 000000012 points to\na patient 00009999 who is not in the patient table (in a real warehouse, a patient\ndeleted or merged in one program and not in the other).\nThe two extremes. INNER JOIN (or just JOIN) keeps only the pairs that match: both\nstrays disappear. FULL OUTER JOIN keeps everything: the matches, the patient without a\nstay and the stay without a patient, with NULLs where the other side is missing. It is\nthe tool for comparing two sources (\"which identifiers are in one program and not in\nthe other?\").\nA join can multiply rows: patient 00002244 has two stays, so appears twice. This is\nwhy many questions need `count(DISTINCT ...)`.\n:::",
+    "engine": "google",
+    "fr": "## INNER JOIN et FULL OUTER JOIN\n\n![](img/joins_inner_full.png)\n\n::: notes\nUne jointure met côte à côte les lignes de deux tables qui satisfont la condition ON,\nle plus souvent une clé étrangère égale à une clé primaire.\nL'exemple a deux intrus : le patient 00000001 n'a aucun séjour, et le séjour 000000012\nrenvoie à un patient 00009999 absent de la table des patients (dans un vrai entrepôt,\nun patient supprimé ou fusionné dans un logiciel et pas dans l'autre).\nLes deux extrêmes. INNER JOIN (ou simplement JOIN) ne garde que les paires qui\ncorrespondent : les deux intrus disparaissent. FULL OUTER JOIN garde tout : les\ncorrespondances, le patient sans séjour et le séjour sans patient, avec des NULL là où\nl'autre côté manque. C'est l'outil pour comparer deux sources (« quels identifiants\nsont dans un logiciel et pas dans l'autre ? »).\nUne jointure peut multiplier les lignes : le patient 00002244 a deux séjours, il\napparaît donc deux fois. C'est pourquoi beaucoup de questions demandent\n`count(DISTINCT ...)`.\n:::",
+    "status": "machine"
+  },
+  "cfc818ea5133": {
+    "en": "## 3D Slicer, the complete application\n\n![](img/slicer.png)\n\n::: notes\nScreenshot: our angiography (sub-013) and its aneurysm mask in red, in the four\nstandard views through the aneurysm, with a volume rendering of the vessels.\nFree and open source, Windows, macOS, Linux: download from slicer.org. DICOM module:\nImport DICOM files, then Load (it sorts and assembles the series). Add Data: open a\nNIfTI, tick Segmentation for the mask. Segment Editor: draw, threshold, grow a\nsegmentation by hand. Volume Rendering and Segment Statistics: 3D view, volumes in mm3.\n3D Slicer is what a research team uses when NiiVue is not enough: it imports DICOM\nfolders properly, converts between formats, has tools to segment by hand or\nsemi-automatically, and computes statistics on segments.\nTwo things to try: import the LIDC folder through the DICOM module (and see that it\nfinds one patient, one study, one series), then load the angiography with its mask,\nand compare the volume Segment Statistics gives with the one computed in the notebook.\nIt is a big application; the first launch is slow, and the interface takes some getting\nused to. The Welcome module has tutorials.\n:::",
+    "engine": "google",
+    "fr": "## 3D Slicer, l'application complète\n\n![](img/slicer.png)\n\n::: notes\nCapture d'écran : notre angiographie (sub-013) et son masque d'anévrisme en rouge, dans les quatre\nvues standards à travers l'anévrisme, avec un rendu volumique des vaisseaux.\nGratuit et open source, Windows, macOS, Linux : téléchargement depuis slicer.org. Module DICOM :\nImportez les fichiers DICOM, puis Chargez (il trie et assemble les séries). Ajouter des données : ouvrez un\nNIfTI, cochez Segmentation pour le masque. Editeur de segments : dessiner, seuiller, faire croître une\nsegmentation à la main. Volume Rendering et statistiques des segments : vue 3D, volumes en mm3.\n3D Slicer est ce qu'une équipe de recherche utilise lorsque NiiVue ne suffit pas : il importe correctement les dossiers\nDICOM, convertit entre les formats, dispose d'outils pour segmenter à la main ou\nsemi-automatique et calcule des statistiques sur les segments.\nDeux choses à essayer : importer le dossier LIDC via le module DICOM (et voir qu'il\ntrouve un patient, une étude, une série), puis chargez l'angiographie avec son masque,\net comparez le volume fourni par les statistiques de segment avec celui calculé dans le notebook.\nC'est une grosse application ; le premier lancement est lent et il faut un certain temps\npour s'habituer à l'interface. Le module Bienvenue contient des didacticiels.\n:::",
+    "status": "machine"
+  },
+  "d09770d567c8": {
+    "en": "**Answer.** Without `\\b`, `g` would also match the first letter of a word that starts with g, such as `1 gélule`.",
+    "engine": "google",
+    "fr": "**Réponse.** Sans `\\b`, `g` correspondrait également à la première lettre d'un mot commençant par g, tel que `1 gélule`.",
+    "status": "machine"
+  },
+  "d435d5cbdcfe": {
+    "en": "A tag is read as an attribute, by its keyword: `ds.Modality`, `ds.PixelSpacing`...\nPrint the modality, the body part examined, the size of a slice (`Rows`, `Columns`), the pixel spacing and the slice thickness (in mm).",
+    "engine": "google",
+    "fr": "Une balise se lit comme un attribut, par son mot-clé : `ds.Modality`, `ds.PixelSpacing`...\nImprimez la modalité, la partie du corps examinée, la taille d'une coupe (`Rows`, `Columns`), l'espacement des pixels et l'épaisseur de la coupe (en mm).",
+    "status": "machine"
+  },
+  "d6b86d448e9d": {
+    "en": "The phone numbers come in four layouts: `06 12 34 56 78`, `06.12.34.56.78`, `0612345678` and `+33 6 12 34 56 78`.\nWrite **one** pattern that finds all four (look at the data first), then a function that rewrites each number as `06 12 34 56 78`.\nHow many notes have a phone number? Print the first five numbers, normalized.",
+    "engine": "google",
+    "fr": "Les numéros de téléphone sont disponibles en quatre présentations : `06 12 34 56 78`, `06.12.34.56.78`, `0612345678` et `+33 6 12 34 56 78`.\nÉcrivez **un** motif qui trouve les quatre (regardez d'abord les données), puis une fonction qui réécrit chaque nombre comme `06 12 34 56 78`.\nCombien de notes ont un numéro de téléphone ? Imprimez les cinq premiers nombres, normalisés.",
+    "status": "machine"
+  },
+  "d7e1b4462f8b": {
+    "en": "# Regular expressions",
+    "engine": "google",
+    "fr": "# Expressions régulières",
+    "status": "machine"
+  },
+  "d910ea77fbcd": {
+    "en": "## The order of the clauses\n![](img/query_order.png)\n\n::: notes\nYou write SELECT first, but the database reads FROM first: it takes the table, filters\nthe rows, makes the groups, filters the groups, and only then computes the columns of\nSELECT.\nThis explains two classic errors: a column alias of SELECT cannot be used in WHERE\n(it does not exist yet), and an aggregate such as `count(*)` cannot be in WHERE (the\ngroups do not exist yet): that is what HAVING is for.\n:::",
+    "engine": "google",
+    "fr": "## L'ordre des clauses\n![](img/query_order.png)\n\n::: notes\nOn écrit SELECT en premier, mais la base lit FROM en premier : elle prend la table,\nfiltre les lignes, fait les groupes, filtre les groupes, et seulement ensuite calcule\nles colonnes du SELECT.\nCela explique deux erreurs classiques : un alias défini dans le SELECT ne peut pas\nservir dans le WHERE (il n'existe pas encore), et un agrégat comme `count(*)` ne peut\npas être dans le WHERE (les groupes n'existent pas encore) : c'est le rôle de HAVING.\n:::",
+    "status": "machine"
+  },
+  "d9959262af99": {
+    "en": "## DICOM: the patient, then the study, then the series\n\n![](img/dicom_hierarchy.png)\n\n::: notes\nDICOM (Digital Imaging and COmmunications in Medicine) is both a file format and a\nnetwork protocol. Every scanner, every PACS (the hospital image archive), every\nviewing station speaks it. It dates from the 1980s and 1990s and is still the only\nformat that leaves a scanner.\nThe hierarchy: one patient has studies (one exam, one visit), each study has series\n(one acquisition: with and without contrast, two different MRI sequences), each\nseries has instances. For CT and most MRI, one instance is one file, and one file is\none slice.\nEach level has a unique identifier (UID), a long string of digits with dots. Those\nUIDs are how the PACS links the files together, not the file names.\n:::",
+    "engine": "google",
+    "fr": "## DICOM : le patient, puis l'étude, puis la série\n\n![](img/dicom_hierarchy.png)\n\n::: notes\nDICOM (Digital Imaging and COmmunications in Medicine) est à la fois un format de fichier et un\nprotocole réseau. Chaque scanner, chaque PACS (archives d'images hospitalières), chaque\nla station d'observation le parle. Il date des années 1980 et 1990 et reste encore le seul\nformat qui sort d'un scanner.\nLa hiérarchie : un patient a des études (un examen, une visite), chaque étude a des séries\n(une acquisition : avec et sans contraste, deux séquences IRM différentes), chacune\nla série a des instances. Pour la tomodensitométrie et la plupart des IRM, une instance correspond à un fichier et un fichier correspond à\nune coupe.\nChaque niveau possède un identifiant unique (UID), une longue chaîne de chiffres avec des points. Ceux\nLes UID permettent au PACS de relier les fichiers entre eux, et non les noms de fichiers.\n:::",
+    "status": "machine"
+  },
+  "da10b5d0297e": {
+    "en": "**Answer:** 11",
+    "engine": "google",
+    "fr": "**Réponse :** 11",
+    "status": "machine"
+  },
+  "db77d508298e": {
+    "en": "## The building blocks\n\n```default\nabc              the text abc\n.                any character (\\. for a dot)\n\n[aeiou] [02468]  one character of the class\n[0-9] [a-z]      one character of the class\n\n\\d \\w \\s         digit, word character, space\n\n* + ?            0 or more, 1 or more, 0 or 1\n{2} {2,4}        exactly 2, from 2 to 4\n\n^ $              start, end\n(...)            a group\n\na|b              a or b\n```\n\n::: notes\nThis list is the whole syntax you need for the exercises. `^` inside a class means\n\"not\"; `\\w` is a word character (a letter, a digit or `_`).\nTwo traps from the start. The dot matches anything, so `12.5` also matches `12x5`:\nwrite `12\\.5`. And a quantifier applies to what is just before it: `ab+` is a then\none or more b, `(ab)+` is ab repeated.\nIn Python 3, `\\w` and `\\d` understand Unicode: `\\w` matches `é`, which is what you want\nin French text.\n:::",
+    "engine": "google",
+    "fr": "## Les éléments de base\n\n```default\nabc              the text abc\n.                any character (\\. for a dot)\n\n[aeiou] [02468]  one character of the class\n[0-9] [a-z]      one character of the class\n\n\\d \\w \\s         digit, word character, space\n\n* + ?            0 or more, 1 or more, 0 or 1\n{2} {2,4}        exactly 2, from 2 to 4\n\n^ $              start, end\n(...)            a group\n\na|b              a or b\n```\n\n::: notes\nCette liste contient toute la syntaxe dont vous avez besoin pour les exercices. `^` à l'intérieur d'une classe signifie\n« pas » ; `\\w` est un caractère de mot (une lettre, un chiffre ou `_`).\nDeux pièges dès le départ. Le point correspond à n'importe quoi, donc `12.5` correspond également à `12x5` :\nécrivez `12\\.5`. Et un quantificateur s'applique à ce qui se trouve juste avant : `ab+` est a suivi\nd'un ou plusieurs b, `(ab)+` est ab répété.\nDans Python 3, `\\w` et `\\d` comprennent Unicode : `\\w` correspond à `é`, ce que vous voulez\ndans le texte français.\n:::",
+    "status": "machine"
+  },
+  "e1c516491cd5": {
+    "en": "# 3D medical images: DICOM and NIfTI",
+    "engine": "google",
+    "fr": "# Images médicales 3D : DICOM et NIfTI",
+    "status": "machine"
+  },
+  "e27b2097e0a9": {
+    "en": "Check the sex: the first digit of the NIR must agree with the title of the patient (`M.` is 1, `Mme` is 2). Extract the title, compare, and count the disagreements.",
+    "engine": "google",
+    "fr": "Vérifiez le sexe : le premier chiffre du NIR doit correspondre au titre du patient (`M.` vaut 1, `Mme` vaut 2). Extrayez le titre, comparez et comptez les désaccords.",
+    "status": "machine"
+  },
+  "e334e5f4689c": {
+    "en": "**Q3** · `gam.sqlite`\n\nHow many patients have **no** recorded sex? (Try `PAT_SEXE = NULL` first, and explain the result.)",
+    "engine": "google",
+    "fr": "**Q3** · `gam.sqlite`\n\nCombien de patients n’ont **aucun** rapport sexuel enregistré ? (Essayez d'abord `PAT_SEXE = NULL` et expliquez le résultat.)",
+    "status": "machine"
+  },
+  "e5364a41f1bd": {
+    "en": "## 9. The segmentation mask, in NiiVue\n\n`data/sub-013_aneurysm_mask.nii.gz` is the aneurysm marked by a radiologist: a second volume, with the same shape, where the voxels of the aneurysm are 1 and all the others 0.\n\nIn NiiVue, with the angiography open, press `Ctrl+L` (*add overlay*) and choose the mask. Give it a red colour map (`S` opens the colour scale menu).\nFind the aneurysm: on which artery is it? Look at it in 3D (`4`).",
+    "engine": "google",
+    "fr": "## 9. Le masque de segmentation, dans NiiVue\n\n`data/sub-013_aneurysm_mask.nii.gz` est l'anévrisme marqué par un radiologue : un deuxième volume, de même forme, où les voxels de l'anévrisme sont 1 et tous les autres 0.\n\nDans NiiVue, avec l'angiographie ouverte, appuyez sur `Ctrl+L` (*ajouter une superposition*) et choisissez le masque. Donnez-lui une carte de couleurs rouge (`S` ouvre le menu de l'échelle de couleurs).\nRechercher l'anévrisme : sur quelle artère se trouve-t-il ? Regardez-le en 3D (`4`).",
+    "status": "machine"
+  },
+  "e8eeb0a47030": {
+    "en": "## From 3D to 2D: the maximum intensity projection\n\n![](img/mip.png)\n\n::: notes\nIn a time of flight angiography (TOF-MRA), flowing blood is bright and everything\nelse is grey. On one slice you see a few dots; the vessels cross the slices.\nA maximum intensity projection (MIP) keeps, along each ray through the volume, the\nbrightest voxel. In numpy it is one line: `vol.max(axis=1)` projects towards the\nfront, `vol.max(axis=0)` towards the side.\nThe result is the image radiologists use to read an angiography: the circle of Willis\nappears, and an aneurysm is a small bright bulge on an artery.\n:::",
+    "engine": "google",
+    "fr": "## De la 3D à la 2D : la projection à intensité maximale\n\n![](img/mip.png)\n\n::: notes\nLors d'une angiographie à temps de vol (TOF-MRA), le sang qui coule est brillant et tout\nle reste est gris. Sur une coupe, vous voyez quelques points ; les vaisseaux traversent les coupes.\nUne projection d'intensité maximale (MIP) maintient, le long de chaque rayon traversant le volume, le\nvoxel le plus brillant. Dans numpy c'est une ligne : `vol.max(axis=1)` projets vers le\ndevant, `vol.max(axis=0)` vers le côté.\nLe résultat est l’image que les radiologues utilisent pour lire une angiographie : le cercle de Willis\napparaît et un anévrisme est un petit renflement brillant sur une artère.\n:::",
+    "status": "machine"
+  },
+  "ebbe79ceea66": {
+    "en": "## SELECT, FROM, WHERE\n\n```sql\nSELECT PAT_ID, PAT_NOM, PAT_DNAISS\nFROM T_PATIENT\nWHERE PAT_SEXE = 'F'\n  AND PAT_DNAISS LIKE '%/1950'\nORDER BY PAT_NOM\nLIMIT 10;\n```\n\n`count(*)` counts rows, `count(DISTINCT x)` distinct values.\n\n::: notes\nThe skeleton of every query. `SELECT` the columns (`*` for all), `FROM` a table,\n`WHERE` a condition on each row (`=`, `<>`, `<`, `IN (...)`, `BETWEEN`, `LIKE` with\n`%` for any text and `_` for one character), `ORDER BY` to sort, `LIMIT` to keep the\nfirst rows.\nText is between single quotes. SQL keywords are case insensitive; by convention they\nare written in capitals.\nHere `PAT_DNAISS` is text in `dd/mm/yyyy`, so `LIKE '%/1950'` finds a year. We come\nback to dates at the end.\n:::",
+    "engine": "google",
+    "fr": "## SELECT, FROM, WHERE\n\n```sql\nSELECT PAT_ID, PAT_NOM, PAT_DNAISS\nFROM T_PATIENT\nWHERE PAT_SEXE = 'F'\n  AND PAT_DNAISS LIKE '%/1950'\nORDER BY PAT_NOM\nLIMIT 10;\n```\n\n`count(*)` compte les lignes, `count(DISTINCT x)` les valeurs distinctes.\n\n::: notes\nLe squelette de toute requête. `SELECT` les colonnes (`*` pour toutes), `FROM` une\ntable, `WHERE` une condition sur chaque ligne (`=`, `<>`, `<`, `IN (...)`, `BETWEEN`,\n`LIKE` avec `%` pour n'importe quel texte et `_` pour un caractère), `ORDER BY` pour\ntrier, `LIMIT` pour garder les premières lignes.\nLe texte s'écrit entre apostrophes. Les mots clés SQL ne distinguent pas majuscules et\nminuscules ; par convention, on les écrit en majuscules.\nIci `PAT_DNAISS` est un texte au format `dd/mm/yyyy`, donc `LIKE '%/1950'` trouve une\nannée. On revient sur les dates à la fin.\n:::",
+    "status": "machine"
+  },
+  "ef1e8dc38692": {
+    "en": "## 2. Extracting into columns",
+    "engine": "google",
+    "fr": "## 2. Extraction en colonnes",
+    "status": "machine"
+  },
+  "f0f8f9a29d9b": {
+    "en": "[Each question is followed by an empty cell: write your answer there.]\n\nTwo public datasets, one per format:\n\n- **DICOM**: the chest CT of patient `LIDC-IDRI-0001`, from The Cancer Imaging Archive (LIDC-IDRI collection, CC BY 3.0). 133 slices, one file per slice.\n- **NIfTI**: a brain angiography (TOF-MRA) and the mask of its aneurysm, subject `sub-013` of the Lausanne TOF-MRA aneurysm cohort (OpenNeuro `ds003949`, CC0).\n\nYou need three libraries (`uv add nibabel pydicom dcm2niix`, on top of numpy and matplotlib), and two viewers:\n\n- **NiiVue**, a VS Code extension: in the Extensions panel (`Ctrl+Shift+X`), search *NiiVue* and install it.\n- **3D Slicer**, an application: download it from [slicer.org](https://download.slicer.org/) (optional for this notebook, used in the bonus).\n\nThe documentation: [pydicom](https://pydicom.github.io/pydicom/stable/), [nibabel](https://nipy.org/nibabel/), [dcm2niix](https://github.com/rordenlab/dcm2niix).",
+    "engine": "google",
+    "fr": "[Chaque question est suivie d'une cellule vide : écrivez-y votre réponse.]\n\nDeux ensembles de données publics, un par format :\n\n- **DICOM** : le scanner thoracique du patient `LIDC-IDRI-0001`, de The Cancer Imaging Archive (collection LIDC-IDRI, CC BY 3.0). 133 coupes, un fichier par coupe.\n- **NIfTI** : une angiographie cérébrale (TOF-MRA) et le masque de son anévrisme, sujet `sub-013` de la cohorte d'anévrismes TOF-MRA de Lausanne (OpenNeuro `ds003949`, CC0).\n\nVous avez besoin de trois bibliothèques (`uv add nibabel pydicom dcm2niix`, en plus de numpy et matplotlib) et de deux visualiseurs :\n\n- **NiiVue**, une extension VS Code : dans le panneau Extensions (`Ctrl+Shift+X`), recherchez *NiiVue* et installez-le.\n- **3D Slicer**, une application : téléchargez-la depuis [slicer.org](https://download.slicer.org/) (facultatif pour ce notebook, utilisé dans le bonus).\n\nLa documentation : [pydicom](https://pydicom.github.io/pydicom/stable/), [nibabel](https://nipy.org/nibabel/), [dcm2niix](https://github.com/rordenlab/dcm2niix).",
+    "status": "machine"
+  },
+  "f146176c037b": {
+    "en": "**Q5** · `gam.sqlite`\n\nHow many stays (`T_SEJOUR`) started in 2021?",
+    "engine": "google",
+    "fr": "**Q5** · `gam.sqlite`\n\nCombien de séjours (`T_SEJOUR`) ont débuté en 2021 ?",
+    "status": "machine"
+  },
+  "f4b449fd58e7": {
+    "en": "List the `.dcm` files of `data/LIDC-IDRI-0001` (`Path.glob`, then `sorted`) into a list called `files`.\nHow many files are there? Each one is one slice of the CT.",
+    "engine": "google",
+    "fr": "Répertoriez les fichiers `.dcm` de `data/LIDC-IDRI-0001` (`Path.glob`, puis `sorted`) dans une liste appelée `files`.\nCombien y a-t-il de fichiers ? Chacun est une coupe du CT.",
+    "status": "machine"
+  },
+  "f684ad8206a2": {
+    "en": "**Answer.** `(512, 512, 133)` voxels of `0.70 x 0.70 x 2.5` mm: the 133 files, `Rows x Columns`, `PixelSpacing` and `SliceThickness`. The JSON keeps the acquisition parameters (modality, manufacturer, model, kVp, slice thickness...), and nothing that identifies the patient.",
+    "engine": "google",
+    "fr": "**Réponse.** `(512, 512, 133)` voxels de `0.70 x 0.70 x 2.5` mm : les 133 fichiers, `Rows x Columns`, `PixelSpacing` et `SliceThickness`. Le JSON conserve les paramètres d'acquisition (modalité, fabricant, motif, kVp, épaisseur de coupe...), et rien qui identifie le patient.",
+    "status": "machine"
+  },
+  "f7400ca3fd7b": {
+    "en": "[Each question is followed by an empty cell: write your answer there. Use the `re` module, or the `.str` methods of pandas, as the question says.]\n\nThe data: 300 synthetic clinical notes, in French, as a ward would type them. No note describes a real person: every name, date and number is random.\n\nRessources: [the `re` module](https://docs.python.org/3/library/re.html), [regex101](https://regex101.com/) (choose the *Python* flavour)",
+    "engine": "google",
+    "fr": "[Chaque question est suivie d'une cellule vide : écrivez-y votre réponse. Utilisez le module `re`, ou les méthodes `.str` de pandas, comme le dit la question.]\n\nLes données : 300 notes cliniques synthétiques, en français, comme les rédigerait un service. Aucune note ne décrit une personne réelle : chaque nom, date et numéro est aléatoire.\n\nRessources : [le module `re`](https://docs.python.org/3/library/re.html), [regex101](https://regex101.com/) (choisissez la variante *Python*)",
+    "status": "machine"
+  },
+  "f8a574bf9ad9": {
+    "en": "# 1. What is a 3D image?",
+    "engine": "google",
+    "fr": "# 1. Qu'est-ce qu'une image 3D ?",
+    "status": "machine"
+  },
+  "fc2b9735b53c": {
+    "en": "**Q2** · `gam.sqlite`\n\nHow many of them are women (`PAT_SEXE = 'F'`)?",
+    "engine": "google",
+    "fr": "**Q2** · `gam.sqlite`\n\nCombien d’entre eux sont des femmes (`PAT_SEXE = 'F'`) ?",
+    "status": "machine"
+  },
+  "fd28e44c03f4": {
+    "en": "The weight is written `poids 71 kg`, `poids : 65,1 kg` or `poids 158 lbs`. Extract the value and the unit with one pattern, then build a column `weight_kg` (1 lb = 0.45359237 kg).\nWhat is the mean weight, in kg? What would it be if you had forgotten the pounds?",
+    "engine": "google",
+    "fr": "Le poids s'écrit `poids 71 kg`, `poids : 65,1 kg` ou `poids 158 lbs`. Extrayez la valeur et l'unité avec un seul motif, puis construisez une colonne `weight_kg` (1 lb = 0,45359237 kg).\nQuel est le poids moyen, en kg ? Que se serait-il passé si vous aviez oublié les kilos ?",
+    "status": "machine"
+  },
+  "ff34bde41270": {
+    "en": "## 1. Reading a DICOM series with pydicom",
+    "engine": "google",
+    "fr": "## 1. Lire une série DICOM avec pydicom",
+    "status": "machine"
+  }
+}
