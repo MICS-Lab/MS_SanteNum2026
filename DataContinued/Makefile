@@ -24,7 +24,7 @@ REGEX_DATA := regex/data/notes.csv
 REGEX_FIGURES := $(foreach f,anatomy greedy_lazy,regex/img/$(f).png)
 
 # sql: the seven SQLite files are copied from the EDS workshop dataset, not generated
-SQL_FIGURES := $(foreach f,sources flat_table split_tables keys query_order joins_inner_full joins_right_left group_by,sql/img/$(f).png)
+SQL_FIGURES := $(foreach f,flat_table split_tables keys query_order joins_inner_full joins_right_left group_by,sql/img/$(f).png)
 
 .PHONY: data figures slides fr translation-status clean-slides clean-fr clean-figures
 data: $(IMAGING_DATA) $(REGEX_DATA)

@@ -2,9 +2,9 @@
 """Render the illustration figures of the SQL slides.
 
 The examples are the hospital data warehouse of the exercises (the seven SQLite
-files of sql/data): which software each file comes from, how each one names the
-patient and writes a date, how the tables of the patient administration file are
-linked, in what order a query runs, and what a join and a GROUP BY do to rows.
+files of sql/data): one flat table against the same data split into tables linked by
+keys, how the tables of the patient administration file are linked, in what order a
+query runs, and what a join and a GROUP BY do to rows.
 
 Usage: make_figures_sql.py [outdir]   (default: ../sql/img from this script)
 """
@@ -70,33 +70,7 @@ def _table(ax, x, y, widths, h, header, rows, fills=None, fs=10.5):
             cx += w
 
 
-# ======================================================== 1. the warehouse
-def fig_sources(out: Path) -> None:
-    fig, ax = plt.subplots(figsize=WIDE)
-    blank(ax)
-    header = ("file", "software", "patient", "stay", "a date, as stored")
-    rows = [
-        ("gam.sqlite", "admissions", "PAT_ID", "SEJ_NUM", "01/01/2019 16:22"),
-        ("pmsi.sqlite", "coding (PMSI)", "nip", "no_admin", "2019-01-01 16:22:00"),
-        ("bio.sqlite", "laboratory", "PATIENT_IDENTIFIANT", "NUMERO_VENUE", "1546551420"),
-        ("pharma.sqlite", "pharmacy", "patient", "episode", "2019-01-06T11:18:00"),
-        ("imagerie.sqlite", "radiology", "patient_id", "admission_id", "20190103192000"),
-        ("documents.sqlite", "documents", "NUM_PATIENT", "NUM_SEJOUR", "02-01-2019 11:05"),
-        ("anapath.sqlite", "pathology", "NO_PATIENT", "NO_VENUE", "201901031437"),
-    ]  # fmt: skip
-    _table(ax, 0.01, 0.86, (0.17, 0.15, 0.22, 0.17, 0.27), 0.1, header, rows, fs=11)
-    ax.text(
-        0.5,
-        0.02,
-        "one hospital, seven programs: the same patient is '00002244' everywhere,"
-        " under seven column names",
-        ha="center",
-        fontsize=12,
-    )
-    save(fig, out, "sources")
-
-
-# ================================================= why several tables
+# ============================================== 1. why several tables
 _PATIENTS = {
     "00002244": ("MARTIN", "12/03/1957"),
     "00002842": ("PETIT", "04/11/1990"),
@@ -378,7 +352,6 @@ def fig_group_by(out: Path) -> None:
 
 
 FIGURES = [
-    fig_sources,
     fig_flat_table,
     fig_split_tables,
     fig_keys,
