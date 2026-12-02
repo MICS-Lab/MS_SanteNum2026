@@ -2,3 +2,8 @@
 TOOLS.md
 .venv/
 .ruff_cache/
+
+# medical images (NIfTI, DICOM): downloaded or copied for the courses, never committed
+*.nii
+*.nii.gz
+*.dcm
