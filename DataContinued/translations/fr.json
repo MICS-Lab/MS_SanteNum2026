@@ -35,12 +35,6 @@
     "fr": "**Réponse :** 4939",
     "status": "machine"
   },
-  "0ac00d21bf0c": {
-    "en": "## The exercises\n\n- Answer to each question is one number\n- Make the query in DBeaver, then copy the number and the query\n\n\n_(The last cell runs your queries again and checks the answers)_\n\n::: notes\nThe notebook is only a place to hand in: the work happens in DBeaver. The check cell\nre-runs each query with Python's sqlite3 on the same files, so a query that does not\ngive the number written above it is flagged, and so is a wrong number. The expected\nanswers are stored as hashes: they cannot be read from the notebook.\nEncourage students to save their DBeaver scripts too: a query that works is worth\nkeeping.\n:::",
-    "engine": "google",
-    "fr": "## Les exercices\n\n- La réponse à chaque question est un nombre\n- Faire la requête dans DBeaver, puis copier le nombre et la requête\n\n\n_(La dernière cellule exécute à nouveau vos requêtes et vérifie les réponses)_\n\n::: notes\nLe notebook sert seulement à rendre le travail : tout se fait dans DBeaver. La cellule\nde vérification exécute de nouveau chaque requête avec le sqlite3 de Python sur les\nmêmes fichiers : une requête qui ne donne pas le nombre écrit au dessus est signalée,\ntout comme un nombre faux. Les réponses attendues sont stockées sous forme de hachages :\non ne peut pas les lire dans le notebook.\nEncouragez les étudiants à garder aussi leurs scripts DBeaver : une requête qui marche\nmérite d'être conservée.\n:::",
-    "status": "machine"
-  },
   "0bcd647c66a5": {
     "en": "**Bonus.** Build the volume yourself: read every file (with its pixels), sort the datasets by `z`, and stack their `pixel_array` into one array of shape `(133, 512, 512)` (`np.stack`).\nThe stored integers are not Hounsfield units yet: apply `RescaleSlope` and `RescaleIntercept` (`hu = pixels * slope + intercept`). What are the minimum and maximum, in HU?",
     "engine": "google",
@@ -867,6 +861,12 @@
     "en": "## 9. The segmentation mask, in NiiVue\n\n`data/sub-013_aneurysm_mask.nii.gz` is the aneurysm marked by a radiologist: a second volume, with the same shape, where the voxels of the aneurysm are 1 and all the others 0.\n\nIn NiiVue, with the angiography open, press `Ctrl+L` (*add overlay*) and choose the mask. Give it a red colour map (`S` opens the colour scale menu).\nFind the aneurysm: on which artery is it? Look at it in 3D (`4`).",
     "engine": "google",
     "fr": "## 9. Le masque de segmentation, dans NiiVue\n\n`data/sub-013_aneurysm_mask.nii.gz` est l'anévrisme marqué par un radiologue : un deuxième volume, de même forme, où les voxels de l'anévrisme sont 1 et tous les autres 0.\n\nDans NiiVue, avec l'angiographie ouverte, appuyez sur `Ctrl+L` (*ajouter une superposition*) et choisissez le masque. Donnez-lui une carte de couleurs rouge (`S` ouvre le menu de l'échelle de couleurs).\nRechercher l'anévrisme : sur quelle artère se trouve-t-il ? Regardez-le en 3D (`4`).",
+    "status": "machine"
+  },
+  "e6718fec1edc": {
+    "en": "## The exercises\n\n- Answer to each question is one number\n- Make the query in DBeaver, then copy the number and the query\n\n\n_(In the notebook: the number in the **Answer** cell, the query in the **SQL** cell below it)_\n\n::: notes\nThe notebook is only a place to hand in: the work happens in DBeaver. Under each\nquestion there are two cells: a Markdown cell where the number goes, after\n**Answer:**, and an SQL cell where the query is pasted, as copied from DBeaver.\nThe SQL cells do not run in the notebook, and nothing checks the answers there: the\nreference numbers and queries are in the solutions notebook.\nEncourage students to save their DBeaver scripts too: a query that works is worth\nkeeping.\n:::",
+    "engine": "google",
+    "fr": "## Les exercices\n\n- La réponse à chaque question est un nombre\n- Faire la requête dans DBeaver, puis copier le nombre et la requête\n\n\n_(Dans le notebook : le nombre dans la cellule **Réponse**, la requête dans la cellule **SQL** en dessous)_\n\n::: notes\nLe notebook sert seulement à rendre le travail : tout se fait dans DBeaver. Sous chaque\nquestion, deux cellules : une cellule Markdown pour le nombre, après **Réponse :**, et\nune cellule SQL où l'on colle la requête, telle que copiée depuis DBeaver.\nLes cellules SQL ne s'exécutent pas dans le notebook, et rien n'y vérifie les réponses :\nles nombres et les requêtes de référence sont dans le corrigé.\nEncouragez les étudiants à garder aussi leurs scripts DBeaver : une requête qui marche\nmérite d'être conservée.\n:::",
     "status": "machine"
   },
   "e8eeb0a47030": {

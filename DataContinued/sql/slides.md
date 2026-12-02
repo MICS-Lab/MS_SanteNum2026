@@ -216,13 +216,14 @@ groups do not exist yet): that is what HAVING is for.
 - Make the query in DBeaver, then copy the number and the query
 
 
-_(The last cell runs your queries again and checks the answers)_
+_(In the notebook: the number in the **Answer** cell, the query in the **SQL** cell below it)_
 
 ::: notes
-The notebook is only a place to hand in: the work happens in DBeaver. The check cell
-re-runs each query with Python's sqlite3 on the same files, so a query that does not
-give the number written above it is flagged, and so is a wrong number. The expected
-answers are stored as hashes: they cannot be read from the notebook.
+The notebook is only a place to hand in: the work happens in DBeaver. Under each
+question there are two cells: a Markdown cell where the number goes, after
+**Answer:**, and an SQL cell where the query is pasted, as copied from DBeaver.
+The SQL cells do not run in the notebook, and nothing checks the answers there: the
+reference numbers and queries are in the solutions notebook.
 Encourage students to save their DBeaver scripts too: a query that works is worth
 keeping.
 :::

@@ -224,14 +224,14 @@ pas être dans le WHERE (les groupes n'existent pas encore) : c'est le rôle de 
 - Faire la requête dans DBeaver, puis copier le nombre et la requête
 
 
-_(La dernière cellule exécute à nouveau vos requêtes et vérifie les réponses)_
+_(Dans le notebook : le nombre dans la cellule **Réponse**, la requête dans la cellule **SQL** en dessous)_
 
 ::: notes
-Le notebook sert seulement à rendre le travail : tout se fait dans DBeaver. La cellule
-de vérification exécute de nouveau chaque requête avec le sqlite3 de Python sur les
-mêmes fichiers : une requête qui ne donne pas le nombre écrit au dessus est signalée,
-tout comme un nombre faux. Les réponses attendues sont stockées sous forme de hachages :
-on ne peut pas les lire dans le notebook.
+Le notebook sert seulement à rendre le travail : tout se fait dans DBeaver. Sous chaque
+question, deux cellules : une cellule Markdown pour le nombre, après **Réponse :**, et
+une cellule SQL où l'on colle la requête, telle que copiée depuis DBeaver.
+Les cellules SQL ne s'exécutent pas dans le notebook, et rien n'y vérifie les réponses :
+les nombres et les requêtes de référence sont dans le corrigé.
 Encouragez les étudiants à garder aussi leurs scripts DBeaver : une requête qui marche
 mérite d'être conservée.
 :::

@@ -2,7 +2,7 @@
 # The figures need numpy, matplotlib, pillow, nibabel and pydicom: run with the
 # project's environment, for example `make PYTHON=../.venv/bin/python figures`.
 #
-#   ai_usage/   imaging/   regex/   sql/   sacha/   one folder per part, in any order
+#   imaging/   regex/   sql/   sacha/   one folder per part, in any order
 #   scripts/    data generators, figure scripts, the pptx post-processing, the translation
 
 PYTHON ?= python3
